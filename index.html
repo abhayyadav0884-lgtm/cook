@@ -1131,13 +1131,14 @@ function vadRec(){
   }
   return{onPartial:f=>{Pt=f},onFinal:()=>{},onAudio:f=>{A=f},onState:f=>{St=f},
     start(){if(on)return Promise.resolve();
+      if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();try{ctx.resume()}catch(e){}
       return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(s=>{
-        stream=s;ctx=new(window.AudioContext||window.webkitAudioContext)();sr=ctx.sampleRate;src=ctx.createMediaStreamSource(s);
+        stream=s;try{ctx.resume()}catch(e){}sr=ctx.sampleRate;src=ctx.createMediaStreamSource(s);
         node=ctx.createScriptProcessor(2048,1,1);node.onaudioprocess=e=>{if(on)frame(new Float32Array(e.inputBuffer.getChannelData(0)))};
         const mute=ctx.createGain();mute.gain.value=0;src.connect(node);node.connect(mute);mute.connect(ctx.destination);
         on=true;St({state:"listening"});
       }).catch(()=>{St({state:"idle",reason:"not_granted"});throw{code:"not_granted"}})},
-    stop(){const was=on;on=false;talking=false;buf=[];try{node&&node.disconnect();src&&src.disconnect();stream&&stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close()}catch(e){}
+    stop(){const was=on;on=false;talking=false;buf=[];try{node&&node.disconnect();src&&src.disconnect();stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
       if(was)St({state:"idle",reason:"stopped"});return Promise.resolve()}};
 }
 function useVoiceAI(){
@@ -1202,17 +1203,28 @@ setInterval(()=>{
 /* ---------- hosted mode: Claude + ElevenLabs through this site's own server ---------- */
 let CODE="";try{CODE=localStorage.getItem("abhay-code")||""}catch(e){}
 const ELV=(()=>{
-  let q=[],cur=null;
-  const mk=l=>{const p=new URLSearchParams({t:l.text,v:l.voice||"abhay",s:String(l.rate||1)});if(CODE)p.set("k",CODE);const a=new Audio("/api/tts?"+p);a.preload="auto";return a};
-  const fail=()=>{$("#brain").textContent="Voice error: check ElevenLabs key and voice ID"};
+  // One shared player, unlocked on the first tap (iPhone/iPad need this). Each sentence is downloaded first, then played,
+  // which works in every browser. If the voice service fails, Abhay uses the device voice instead of going silent.
+  let q=[],cur=null,unlocked=false;const player=new Audio();player.preload="auto";player.setAttribute("playsinline","");
+  const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  const unlock=()=>{if(unlocked)return;unlocked=true;try{player.src=SILENT;player.play().catch(()=>{})}catch(e){}};
+  document.addEventListener("pointerdown",unlock,true);document.addEventListener("keydown",unlock,true);
+  const load=l=>{const p=new URLSearchParams({t:l.text,v:l.voice||"abhay",s:String(l.rate||1)});if(CODE)p.set("k",CODE);
+    return fetch("/api/tts?"+p,{cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error(await r.text().catch(()=>String(r.status)));return URL.createObjectURL(await r.blob())})};
+  const showErr=m=>{$("#brain").textContent=/quota|credit|limit/i.test(m)?"ElevenLabs credits used up: device voice":/invalid_api_key|unauthorized|401/i.test(m)?"Voice key problem: device voice":"Voice glitch: device voice"};
+  function finish(it){if(cur===it){cur=null;it.res();next()}}
+  function fallback(it){if(S.voice&&"speechSynthesis" in window)synthSay(it.text,{}).then(()=>finish(it));else finish(it)}
   function next(){if(cur||!q.length)return;const it=q.shift();cur=it;
-    const done=()=>{if(cur===it)cur=null;it.res();next()};
-    it.a.onended=done;it.a.onerror=()=>{fail();done()};
-    it.a.play().catch(err=>{if(err&&err.name==="NotAllowedError")setEar("tap");done()})}
+    it.url.then(u=>{if(cur!==it){URL.revokeObjectURL(u);return}
+      player.onended=()=>{URL.revokeObjectURL(u);finish(it)};
+      player.onerror=()=>{if(cur===it)fallback(it)};
+      player.src=u;player.play().catch(()=>{if(cur===it)fallback(it)});
+    }).catch(e=>{if(cur!==it)return;showErr(String((e&&e.message)||e));fallback(it)})}
   return{
-    add(lines){const ps=lines.map(l=>new Promise((res,rej)=>q.push({a:mk(l),res,rej})));next();return Promise.all(ps)},
+    add(lines){const ps=lines.map(l=>new Promise((res,rej)=>q.push({text:l.text,url:load(l),res,rej})));next();return Promise.all(ps)},
     speak(text,o={}){this.stop();return this.add([{text,...o}])},
-    stop(){for(const it of q){try{it.a.src=""}catch(e){}it.rej({code:"stopped"})}q=[];if(cur){const c=cur;cur=null;try{c.a.pause();c.a.src=""}catch(e){}c.rej({code:"stopped"})}},
+    stop(){for(const it of q){it.url.then(u=>URL.revokeObjectURL(u)).catch(()=>{});it.rej({code:"stopped"})}q=[];
+      if(cur){const c=cur;cur=null;try{player.pause()}catch(e){}c.rej({code:"stopped"})}try{speechSynthesis.cancel()}catch(e){}},
     onState(){}
   };
 })();
