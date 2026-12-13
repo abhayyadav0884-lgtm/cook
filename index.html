@@ -803,7 +803,7 @@ async function hear(raw){
   const r=pick(k);say(r.t,r.m);
   if(GO[k]&&screen!==GO[k])setTimeout(()=>go(GO[k],true),1200);
 }
-function setBrain(){$("#brain").textContent=(brain?"Claude":"Offline jokes")+(tts?" + ElevenLabs":" + device voice")}
+function setBrain(){$("#brain").textContent=(brain?(CFG.brain||"Live AI"):"Offline jokes")+(tts?" + ElevenLabs":" + device voice")}
 
 /* ---------- recipes ---------- */
 const WASH={t:"Wash your hands with soap for 20 seconds.",ic:["soap"],timer:20,q:"Germs are not invited to this party. I checked the guest list."};
