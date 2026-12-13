@@ -415,7 +415,7 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const MOODS=["idle","listening","talking","laughing","sarcastic","surprised","thinking","confused","celebrating","facepalm"];
 
-let S={name:"",stars:0,done:{},best:{},ut:[],voice:true,sass:"cheeky",vmode:"studio",vname:"",cvoice:"",hero:true,met:false};
+let S={name:"",stars:0,done:{},best:{},ut:[],voice:true,sass:"cheeky",vmode:"studio",vname:"",cvoice:"",hero:true,met:false,wake:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem("abhay-v1")||"{}"))}catch(e){}
 S.vmode="handsfree";S.cvoice="";
 const save=()=>{try{localStorage.setItem("abhay-v1",JSON.stringify(S))}catch(e){}hud()};
@@ -670,7 +670,8 @@ function intentOf(t){for(const [k,re] of INT)if(re.test(t))return k;return "othe
 const ab=$("#ab"),bubble=$("#bubble");
 let moodT,speaking=false,speakId=0,tts=null,dict=null,brain=null,lastAct=Date.now(),idleN=0,screen="home";
 function mood(m,hold){ab.dataset.mood=m;clearTimeout(moodT);if(hold)moodT=setTimeout(()=>{if(!speaking)ab.dataset.mood="idle"},hold)}
-function talk(on){speaking=on;ab.dataset.talk=on?"1":"0";if(live)setEar(on?"talk":"on");else if(rec&&typeof ear!=="undefined")setEar(on?"talk":"tap")}
+function talk(on){speaking=on;ab.dataset.talk=on?"1":"0";if(!on)convoUntil=Date.now()+20000;if(live)setEar(on?"talk":"on");else if(rec&&typeof ear!=="undefined")setEar(on?"talk":(wakeMode?"wake":"tap"))}
+let convoUntil=0,wakeMode=false;
 let synthVoice=null,echoRef="",spokeAt=0;
 function allVoices(){try{return speechSynthesis.getVoices()}catch(e){return[]}}
 function pickVoice(){const vs=allVoices();
@@ -980,6 +981,8 @@ function parent(){
    <div class="seg" style="margin-top:8px"><button data-act="vtest">Test voice</button></div>
    <h3 style="margin-top:10px">Filmy hero style</h3><div class="seg"><button data-hero="1" aria-pressed="${S.hero}">On</button><button data-hero="0" aria-pressed="${!S.hero}">Off</button></div>
    <h3 style="margin-top:10px">Language</h3><div class="seg">${[["auto","Auto (Hindi or English)"],["en","English"],["hi","Hindi"]].map(([k,l])=>`<button data-lang="${k}" aria-pressed="${(S.lang||"auto")===k}">${l}</button>`).join("")}</div>
+   <h3 style="margin-top:10px">Wake word</h3><div class="seg"><button data-wake="1" aria-pressed="${!!S.wake}">On: say "Abhay" to talk</button><button data-wake="0" aria-pressed="${!S.wake}">Off: always listening</button></div>
+   <p class="note" style="margin:4px 0 0">${wakeSupported()?"After about 20 quiet seconds Abhay waits for his name again.":"This browser can't listen for the name, so Abhay is always listening here. Use Chrome or Edge for the wake word."}</p>
    <p class="note" style="margin:4px 0 0">Bollywood-hero swagger and slower, dramatic delivery, as his own original character.</p></div>
   <div class="box"><h3>Expressions preview</h3><div class="seg">${MOODS.map(m=>`<button data-mood="${m}">${m}</button>`).join("")}</div></div>
   </div>
@@ -1017,6 +1020,7 @@ document.addEventListener("click",e=>{
   if(d.cv){S.cvoice=d.cv==="default"?"":d.cv;save();parent();return}
   if(d.hero){S.hero=d.hero==="1";save();parent();return}
   if(d.lang){S.lang=d.lang;save();parent();return}
+  if(d.wake){S.wake=d.wake==="1";save();if(!S.wake&&wakeMode){stopWake();convoUntil=Date.now()+20000;listenStart()}parent();return}
   if(d.mood){stopVoice();mood(d.mood,3000);if(d.mood==="talking"){talk(true);setTimeout(()=>talk(false),2500)}return}
   switch(d.act){
     case"chat":if(rec&&!live){listenStart()}else $("#msg").focus();say("Go on then. Say something. I'm all ears. Well, two ears.","listening");break;
@@ -1052,7 +1056,7 @@ setVoice();
 /* hands-free listening */
 let heard="",live=false,starting=false,convo=false,sendT=null,rec=null,lastAuto=0;
 const ear=$("#ear");
-function setEar(s){ear.dataset.s=s;try{const tb=$("#talkBtn");tb.hidden=s==="off";tb.classList.toggle("live",s==="on");$("#talkLbl").textContent=s==="on"?"Listening…":"Talk"}catch(e){}try{$("#dialog").classList.toggle("yourturn",s==="tap"&&S.vmode==="studio"&&!$("#start"))}catch(e){}ear.textContent={on:"Listening… just talk",talk:S.vmode==="studio"?"Abhay's talking. Tap to interrupt":"Abhay's talking. Interrupt anytime",tap:S.vmode==="studio"?"Your turn! Tap anywhere and talk":"Tap anywhere to talk",wait:"Getting the mic ready…",hear:"Hearing you…",off:"Voice chat isn't available here. Type instead"}[s]}
+function setEar(s){ear.dataset.s=s;try{const tb=$("#talkBtn");tb.hidden=s==="off";tb.classList.toggle("live",s==="on");$("#talkLbl").textContent=s==="on"?"Listening…":"Talk"}catch(e){}try{$("#dialog").classList.toggle("yourturn",s==="tap"&&S.vmode==="studio"&&!$("#start"))}catch(e){}ear.textContent={on:"Listening… just talk",talk:S.vmode==="studio"?"Abhay's talking. Tap to interrupt":"Abhay's talking. Interrupt anytime",tap:S.vmode==="studio"?"Your turn! Tap anywhere and talk":"Tap anywhere to talk",wait:"Getting the mic ready…",hear:"Hearing you…",wake:"Say \"Abhay\" to talk",off:"Voice chat isn't available here. Type instead"}[s]}
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9\s']/g," ").replace(/\s+/g," ").trim();
 function isEcho(t){
   if(!(speaking||Date.now()-spokeAt<2500))return false;
@@ -1139,14 +1143,54 @@ function vadRec(){
 function useVoiceAI(){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext)))return;
   const v=vadRec();v.onAudio(hearAudio);v.onState(onRecState);
-  v.onPartial(({text})=>{if(text)setEar("hear");else if(live)setEar(speaking?"talk":"on")});
+  v.onPartial(({text})=>{convoUntil=Date.now()+20000;if(text)setEar("hear");else if(live)setEar(speaking?"talk":"on")});
   if(live&&rec){try{rec.stop()}catch(e){}}
   rec=v;setEar("tap");
 }
 rec=webRec();if(rec)bindRec(rec);setEar(rec?"tap":"off");
 document.addEventListener("pointerdown",e=>{if(!rec||live||starting||$("#start")||screen==="parent")return;if(e.target.closest("button,input,select,a"))return;if(speaking)stopVoice();listenStart()},true);
-$("#talkBtn").addEventListener("click",()=>{if(!rec)return;if(live){Promise.resolve(rec.stop()).catch(()=>{});return}if(speaking)stopVoice();listenStart()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&live){try{rec.stop()}catch(e){}}});
+const WAKE=/\b(abh?ay|abhai|abhey|abhaya)\b|अभय|अभै|आभय/i;
+let wakeSR=null,wakeOn=false,wakeHit=null;
+function wakeSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+function startWake(){
+  if(!S.wake||!wakeSupported()||wakeOn||document.hidden||$("#start"))return false;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  try{
+    wakeSR=new SR();wakeSR.lang=S.lang==="en"?"en-IN":"hi-IN";wakeSR.continuous=true;wakeSR.interimResults=true;
+    wakeSR.onresult=e=>{
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const t=e.results[i][0].transcript||"";
+        if(!WAKE.test(t)||speaking||Date.now()-spokeAt<1500)continue;
+        const after=t.slice(t.search(WAKE)).replace(WAKE,"").replace(/^[\s,.!?]+/,"").trim();
+        if(e.results[i].isFinal){clearTimeout(wakeHit);wakeHit=null;wakeUp(after);return}
+        if(!wakeHit)wakeHit=setTimeout(()=>{wakeHit=null;wakeUp("")},1400);
+      }
+    };
+    wakeSR.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){S.wake=false;wakeMode=false;listenStart()}};
+    wakeSR.onend=()=>{wakeOn=false;if(wakeMode&&S.wake&&!document.hidden)setTimeout(startWake,300)};
+    wakeSR.start();wakeOn=true;wakeMode=true;setEar("wake");mood("idle");return true;
+  }catch(e){wakeOn=false;return false}
+}
+function stopWake(){wakeMode=false;clearTimeout(wakeHit);wakeHit=null;if(wakeSR){try{wakeSR.onend=null;wakeSR.abort()}catch(e){}}wakeOn=false}
+function wakeUp(after){
+  if(!wakeMode)return;
+  stopWake();convoUntil=Date.now()+20000;
+  if(rec&&!live)listenStart();
+  if(after&&after.split(/\s+/).length>=2)hear(after);
+  else{wave();say(S.lang==="en"?"Yes boss? I'm listening!":"हाँ दोस्त? बोलो, मैं सुन रहा हूँ!","surprised")}
+}
+function sleepToWake(){
+  if(!S.wake||!wakeSupported())return;
+  convo=false;
+  if(live&&rec){Promise.resolve(rec.stop()).catch(()=>{}).finally(()=>startWake())}else startWake();
+}
+setInterval(()=>{
+  if(!S.wake||wakeMode||$("#start")||screen==="parent")return;
+  if(Date.now()>convoUntil&&!speaking&&!aiCtl&&ear.dataset.s!=="hear")sleepToWake();
+},1000);
+$("#talkBtn").addEventListener("click",()=>{if(!rec)return;if(wakeMode){stopWake();convoUntil=Date.now()+20000;listenStart();return}if(live){Promise.resolve(rec.stop()).catch(()=>{});return}if(speaking)stopVoice();listenStart()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&live){try{rec.stop()}catch(e){}}if(!document.hidden&&wakeMode&&!wakeOn)startWake()});
+document.addEventListener("pointerdown",e=>{if(wakeMode&&!e.target.closest("button,input,select,a")){stopWake();convoUntil=Date.now()+20000;listenStart()}},true);
 
 /* idle chatter */
 setInterval(()=>{
