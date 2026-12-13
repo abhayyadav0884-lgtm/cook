@@ -49,11 +49,11 @@ function claude(prompt, withSearch, signal) {
 }
 const claudeText = d => (d.type === "content_block_delta" && d.delta?.type === "text_delta" ? d.delta.text : "");
 
-function gemini(prompt, withSearch, signal) {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+function gemini(prompt, withSearch, signal, pickModel) {
+  const model = pickModel || process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 300, temperature: 0.9 },
+    generationConfig: { maxOutputTokens: 800, temperature: 0.9 },
   };
   if (withSearch) body.tools = [{ google_search: {} }];
   return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":streamGenerateContent?alt=sse", {
@@ -75,9 +75,14 @@ export async function POST(request) {
   const prompt = body.prompt;
   if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 14000) return new Response("Bad request", { status: 400 });
 
-  const call = useClaude ? claude : gemini;
+  let call = useClaude ? claude : gemini;
   const wantSearch = (process.env.WEB_SEARCH || "on") !== "off";
   let upstream = await call(prompt, wantSearch, request.signal);
+  // Google retires model names: if the chosen one is gone, use the always-current alias.
+  if (!useClaude && upstream.status === 404) {
+    call = (p, s, sig) => gemini(p, s, sig, "gemini-flash-lite-latest");
+    upstream = await call(prompt, wantSearch, request.signal);
+  }
   // Search not allowed or out of free search quota: answer without it.
   if (wantSearch && (upstream.status === 400 || upstream.status === 429 || upstream.status === 403)) upstream = await call(prompt, false, request.signal);
   if (!upstream.ok || !upstream.body) {
