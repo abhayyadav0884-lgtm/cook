@@ -674,7 +674,7 @@ function talk(on){speaking=on;ab.dataset.talk=on?"1":"0";if(live)setEar(on?"talk
 let synthVoice=null,echoRef="",spokeAt=0;
 function allVoices(){try{return speechSynthesis.getVoices()}catch(e){return[]}}
 function pickVoice(){const vs=allVoices();
-  const R=[[/Prabhat/i],[/Rishi/i],[/Ravi/i],[/Hemant/i],[/Google/i,/en-IN/i],[/Natural/i,/en-IN/i],[null,/en-IN/i],[/Google UK English Male/i],[/(Ryan|Guy|Andrew|Christopher|Brian|Davis).*Natural/i],[/Natural/i,/^en/i],[/Daniel/i],[null,/^en/i]];
+  const R=[[/Prabhat/i],[/Madhur/i],[/Rishi/i],[/Ravi/i],[/Hemant/i],[/Google/i,/en-IN/i],[/Natural/i,/en-IN/i],[null,/en-IN/i],[/Google UK English Male/i],[/(Ryan|Guy|Andrew|Christopher|Brian|Davis).*Natural/i],[/Natural/i,/^en/i],[/Daniel/i],[null,/^en/i]];
   for(const [n,l] of R){const v=vs.find(x=>(!n||n.test(x.name))&&(!l||l.test(x.lang)));if(v){synthVoice=v;return}}}
 function devVoice(){if(S.vname){const m=allVoices().find(v=>v.name===S.vname);if(m)return m}return synthVoice}
 if("speechSynthesis" in window){pickVoice();try{speechSynthesis.onvoiceschanged=()=>{pickVoice();if(screen==="parent"&&unlocked)parent()}}catch(e){}}
@@ -958,6 +958,7 @@ function parent(){
    <p class="note">Gentle also turns off his "is anyone there?" chatter.</p><h3>Brain</h3><p class="note" style="margin:0">${brain?"Live replies from Claude, with built-in safety rules. Safety words (knife, stove, hurt, sad) always get a fixed grown-up reply.":"Offline mode: Abhay uses his built-in lines. Add ANTHROPIC_API_KEY in Vercel settings for live replies."}</p></div>
   <div class="box" style="grid-column:1/-1"><h3>Abhay's voice</h3>
    <p class="note" style="margin:0">${tts?"ElevenLabs voice is on. Abhay keeps listening while he talks, so the child can interrupt anytime.":"ElevenLabs isn't set up yet, so Abhay is using this device's voice. Add ELEVENLABS_API_KEY and VOICE_ABHAY in Vercel settings."}</p>
+   ${tts?"":`<label class="note" for="vsel" style="display:block;margin-top:8px">Device voice (best: Microsoft Edge, "Prabhat" or "Madhur" Natural)</label><select id="vsel" style="min-height:44px;border-radius:12px;border:2px solid var(--line);padding:2px 10px;background:var(--panel);max-width:100%;margin-top:4px"><option value="">Auto (best available${synthVoice?": "+esc(synthVoice.name):""})</option>${allVoices().filter(v=>/^(en|hi)/i.test(v.lang)).sort((a,b)=>(/natural/i.test(b.name)-/natural/i.test(a.name))||(/IN/i.test(b.lang)-/IN/i.test(a.lang))).map(v=>`<option value="${esc(v.name)}" ${v.name===S.vname?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>`}
    <div class="seg" style="margin-top:8px"><button data-act="vtest">Test voice</button></div>
    <h3 style="margin-top:10px">Filmy hero style</h3><div class="seg"><button data-hero="1" aria-pressed="${S.hero}">On</button><button data-hero="0" aria-pressed="${!S.hero}">Off</button></div>
    <p class="note" style="margin:4px 0 0">Bollywood-hero swagger and slower, dramatic delivery, as his own original character.</p></div>
