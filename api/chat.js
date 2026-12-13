@@ -49,10 +49,10 @@ function claude(prompt, withSearch, signal) {
 }
 const claudeText = d => (d.type === "content_block_delta" && d.delta?.type === "text_delta" ? d.delta.text : "");
 
-function gemini(prompt, withSearch, signal, pickModel) {
+function gemini(prompt, withSearch, signal, pickModel, audio) {
   const model = pickModel || process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const body = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    contents: [{ role: "user", parts: audio ? [{ text: prompt }, { inline_data: { mime_type: audio.mime || "audio/wav", data: audio.data } }] : [{ text: prompt }] }],
     generationConfig: { maxOutputTokens: 800, temperature: 0.9 },
   };
   if (withSearch) body.tools = [{ google_search: {} }];
@@ -75,12 +75,15 @@ export async function POST(request) {
   const prompt = body.prompt;
   if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 14000) return new Response("Bad request", { status: 400 });
 
-  let call = useClaude ? claude : gemini;
+  // Optional voice clip (base64 WAV) for Gemini to listen to directly.
+  const audio = body.audio && typeof body.audio.data === "string" && body.audio.data.length < 4000000 ? { data: body.audio.data, mime: String(body.audio.mime || "audio/wav").slice(0, 40) } : null;
+  if (audio && useClaude) return new Response("Voice clips need the Gemini brain", { status: 400 });
+  let call = useClaude ? claude : (p, s, sig) => gemini(p, s, sig, undefined, audio);
   const wantSearch = (process.env.WEB_SEARCH || "on") !== "off";
   let upstream = await call(prompt, wantSearch, request.signal);
   // Google retires model names: if the chosen one is gone, use the always-current alias.
   if (!useClaude && upstream.status === 404) {
-    call = (p, s, sig) => gemini(p, s, sig, "gemini-flash-lite-latest");
+    call = (p, s, sig) => gemini(p, s, sig, "gemini-flash-lite-latest", audio);
     upstream = await call(prompt, wantSearch, request.signal);
   }
   // Search not allowed or out of free search quota: answer without it.
