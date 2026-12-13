@@ -1,0 +1,8 @@
+{
+  "name": "abhay-cooking-buddy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ABHAY - AI cooking companion for kids (Claude + ElevenLabs)",
+  "engines": { "node": ">=18" }
+}

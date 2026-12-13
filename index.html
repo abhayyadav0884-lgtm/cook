@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABHAY Cooking Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheeky cartoon friend in a bright Indian home kitchen; loud, warm, never mean.
+   IDEA: a tablet propped on the kitchen counter — tiled wall, wooden counter, Abhay standing behind it.
+   PICTURE: Abhay himself, big, left; the activity card on the right is the working surface.
+   COLOUR and TYPE: turmeric ground, tomato-red accent (his neckerchief), mint and blue for tiles; Baloo 2 throughout.
+   LAYOUT: landscape split stage | panel; stacks below 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#7cc2ff,#101a3a);--sky1:light-dark(#3d9bff,#0b1433);--sky2:light-dark(#cdeaff,#2a3c78);--bld:light-dark(#a9c8ea,#1d2a55);--lit:light-dark(#d8e8f8,#ffd77a);--roof:light-dark(#dfe9f3,#26345f);--rail:light-dark(#f4f8fc,#7f93c4);--tileln:light-dark(#c4d3e4,#33437a);--win:light-dark(rgba(255,255,255,.93),rgba(28,36,72,.94));--panel:light-dark(#f5f9ff,#1f2a52);--ink:light-dark(#1d2f5a,#eef3ff);--soft:light-dark(#566683,#b5c2e6);--line:light-dark(#1d2f5a,#0a1230);--tom:#ff4d6d;--mint:#14a37f;--blue:#1f8bff;--tur:#ffb020;--card:light-dark(#fff,#2b3868);--wall:light-dark(#eaf3ff,#24305e);--tile:light-dark(#d4e4f7,#2e3b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);overflow-y:auto;color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{min-height:52px;padding:8px 22px;border-radius:16px;border:3px solid var(--line);background:var(--tom);color:#fff;font-weight:800;font-size:19px;box-shadow:0 5px 0 var(--line);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.ghost{background:var(--card);color:var(--ink)}.btn.alt{background:var(--blue)}.btn.big{font-size:22px;padding-inline:30px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="sk1" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#f7c79e"/><stop offset="1" stop-color="#cf8a5a"/></radialGradient>
+ <radialGradient id="sk2" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#f6d6b2"/><stop offset="1" stop-color="#c99068"/></radialGradient>
+ <radialGradient id="sk3" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#bf8558"/><stop offset="1" stop-color="#77462a"/></radialGradient>
+ <radialGradient id="sk4" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#e0a878"/><stop offset="1" stop-color="#985f36"/></radialGradient>
+ <radialGradient id="sk5" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#f0cba3"/><stop offset="1" stop-color="#b8835a"/></radialGradient>
+ <radialGradient id="sk6" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#e9b893"/><stop offset="1" stop-color="#a66a43"/></radialGradient>
+ <linearGradient id="gWhite" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d3c9"/></linearGradient>
+ <linearGradient id="gMint" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#86e3c1"/><stop offset="1" stop-color="#249771"/></linearGradient>
+ <linearGradient id="gPurple" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#a68af2"/><stop offset="1" stop-color="#5636ad"/></linearGradient>
+ <linearGradient id="gTeal" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#55c9c5"/><stop offset="1" stop-color="#127a77"/></linearGradient>
+ <linearGradient id="gYellow" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffe489"/><stop offset="1" stop-color="#e0a21a"/></linearGradient>
+ <linearGradient id="gBlue" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#7aa9ff"/><stop offset="1" stop-color="#2a56b8"/></linearGradient>
+ <linearGradient id="gRed" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff7461"/><stop offset="1" stop-color="#b8261a"/></linearGradient>
+ <linearGradient id="gMaroon" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#c0566c"/><stop offset="1" stop-color="#6b1d33"/></linearGradient>
+ <linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fb"/><stop offset="1" stop-color="#a7b0bd"/></linearGradient>
+ <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="8" fill="#e8432f"/><rect x="8" y="8" width="8" height="8" fill="#e8432f"/></pattern>
+</defs></svg>
+
+<style>
+.game{position:relative;display:grid;grid-template-columns:92px minmax(0,.95fr) minmax(0,1.1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hud hud hud" "side stage panel" "side dialog panel";gap:12px 14px;height:100dvh;min-height:600px;padding:10px max(1.4vw,10px) 12px}
+.scene{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--sky1),var(--sky2) 62%)}
+.scene .clouds{animation:drift 60s linear infinite alternate}
+@keyframes drift{to{transform:translateX(-80px)}}
+.hud{grid-area:hud;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lv{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 8px;background:#fff;border:3px solid var(--line);border-radius:4px 14px 4px 14px;padding:2px 14px 4px;transform:skewX(-10deg);box-shadow:4px 4px 0 rgba(29,47,90,.35)}
+.lv>*{transform:skewX(10deg)}.lv small{font-size:12px;font-weight:800;color:#3d7bff}
+.lv b{font:400 26px/1.1 "Bungee",sans-serif;color:#1d2f5a;grid-row:span 2}
+.xp{display:block;width:86px;height:8px;border-radius:9px;background:#d6e4f7;overflow:hidden}.xp span{display:block;height:100%;background:linear-gradient(90deg,#3d7bff,#7fe0ff)}
+.res{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(18,36,78,.78);color:#fff;border:2px solid #7fe0ff;padding:3px 16px 3px 10px;transform:skewX(-12deg);border-radius:4px}
+.chip>*{transform:skewX(12deg)}.chip small{display:block;font-size:12px;font-weight:700;opacity:.8;line-height:1}.chip b{font-size:20px;line-height:1.1;color:#ffd34d}
+.hbtn{min-height:44px;border-radius:4px 12px 4px 12px;border:3px solid var(--line);background:#fff;color:#1d2f5a;font-weight:800;padding:2px 14px;box-shadow:3px 3px 0 rgba(29,47,90,.35)}
+.side{grid-area:side;display:flex;flex-direction:column;gap:10px;align-self:start}
+.side button{display:grid;justify-items:center;gap:3px;border:0;background:none;padding:0;color:#fff;font-weight:800;font-size:14px}.side button>span:last-child{background:rgba(18,36,78,.8);border-radius:999px;padding:0 9px;line-height:1.5}
+.sic{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:14px;background:linear-gradient(160deg,#fff,#dbe8fa);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .12s}
+.side button[aria-current=true] .sic{background:linear-gradient(160deg,#ffe58a,#ffb020);transform:translateY(-2px)}
+.side button:active .sic{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.bang{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#ff3b4f;color:#fff;border:2px solid #fff;font:800 14px/18px "Baloo 2";text-align:center;font-style:normal}
+.stage{grid-area:stage;position:relative;display:grid;min-height:0}
+.charbox{position:relative;display:grid;place-items:end center;min-height:0;overflow:hidden;padding-top:8px}
+#ab{height:100%;max-height:560px;width:auto;max-width:100%;overflow:visible;position:relative;z-index:1}
+.counter{position:absolute;left:4%;right:4%;bottom:0;height:23%;z-index:2;border:3px solid var(--line);border-radius:10px 10px 4px 4px;background:linear-gradient(#e2a464 0 18%,#b8743a 18%);box-shadow:0 6px 0 rgba(18,36,78,.35)}
+.counter::before{content:"";position:absolute;left:10%;top:-30px;width:70px;height:34px;border:3px solid var(--line);border-radius:4px 4px 30px 30px;background:#3d7bff}
+.counter::after{content:"";position:absolute;right:12%;top:-22px;width:44px;height:26px;border:3px solid var(--line);border-radius:50% 50% 8px 8px;background:#ff8a5c}
+.ear,.brain{position:absolute;z-index:3;font-size:14px;font-weight:800;border:2px solid var(--line);border-radius:4px 12px 4px 12px;background:rgba(255,255,255,.92);color:#1d2f5a}
+.ear{top:6px;left:0;padding:1px 12px 1px 28px;max-width:100%}
+.ear::before{content:"";position:absolute;left:9px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#9a93a3}
+.ear[data-s=on]::before{background:#14c38e;animation:pulse 1s infinite}.ear[data-s=talk]::before{background:#ff4d6d}.ear[data-s=tap]::before{background:#ffb020;animation:pulse 1.2s infinite}
+.ear[data-s=tap]{background:#fff3c4}
+.brain{top:40px;left:0;padding:0 10px}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.dialog{grid-area:dialog;position:relative;background:var(--win);border:3px solid var(--line);border-radius:4px 22px 4px 22px;padding:20px 14px 10px;box-shadow:5px 5px 0 rgba(18,36,78,.3)}
+.who{position:absolute;top:-17px;left:18px;background:linear-gradient(90deg,#ff4d6d,#ff8a3d);color:#fff;font:400 17px/1.4 "Bungee",sans-serif;padding:0 18px;transform:skewX(-14deg);border:2px solid var(--line)}
+.bubble{font-size:clamp(17px,1.7vw,21px);font-weight:700;line-height:1.3;min-height:2.6em;margin-bottom:8px}
+.bubble.pop{animation:pop .3s}
+@keyframes pop{0%{opacity:.4;transform:translateY(4px)}}
+.chat{display:flex;gap:8px;align-items:center}
+.chat input{flex:1;min-height:48px;border-radius:4px 14px 4px 14px;border:3px solid var(--line);padding:4px 14px;font-size:17px;background:var(--card)}
+.send{width:52px;height:50px;border-radius:4px 14px 4px 14px;border:3px solid var(--line);background:#ffb020;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px}
+.chips button{flex:none;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:1px 13px;font-weight:700;font-size:14px}
+.talkb{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 16px 0 10px;border-radius:4px 16px 4px 16px;border:3px solid var(--line);background:#14c38e;color:#fff;font-weight:800;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.talkb[hidden]{display:none}.talkb.live{background:#ff4d6d;animation:pulse2 1s infinite}.yourturn .talkb{animation:pulse2 1.1s infinite}
+@keyframes pulse2{50%{transform:scale(1.07)}}
+.dialog.yourturn{box-shadow:0 0 0 4px #ffb020,5px 5px 0 rgba(18,36,78,.3)}
+@media (max-width:860px){.game{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 46vh auto auto;grid-template-areas:"hud" "side" "stage" "dialog" "panel";height:auto}.side{flex-direction:row;overflow-x:auto}.res{margin-left:0}.stage{height:46vh}.charbox{height:100%}}
+</style>
+<div class="game">
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+ <g class="sun"><circle cx="1240" cy="150" r="90" fill="#fff" opacity=".55"/><circle cx="1240" cy="150" r="160" fill="#fff" opacity=".18"/></g>
+ <g class="clouds" fill="#fff"><g opacity=".95"><ellipse cx="260" cy="200" rx="120" ry="42"/><ellipse cx="330" cy="175" rx="80" ry="55"/><ellipse cx="200" cy="215" rx="70" ry="30"/></g>
+  <g opacity=".85"><ellipse cx="900" cy="120" rx="150" ry="40"/><ellipse cx="980" cy="95" rx="90" ry="50"/></g>
+  <g opacity=".9"><ellipse cx="1450" cy="330" rx="130" ry="38"/><ellipse cx="1390" cy="310" rx="70" ry="40"/></g>
+  <g opacity=".7"><ellipse cx="620" cy="330" rx="110" ry="28"/></g></g>
+ <g class="city" style="fill:var(--bld)">
+  <rect x="0" y="470" width="90" height="200"/><rect x="100" y="420" width="70" height="250"/><rect x="180" y="500" width="120" height="170"/><rect x="320" y="380" width="60" height="290"/><rect x="390" y="450" width="110" height="220"/>
+  <rect x="520" y="400" width="80" height="270"/><rect x="610" y="490" width="140" height="180"/><rect x="770" y="430" width="70" height="240"/><rect x="850" y="360" width="50" height="310"/><path d="M875 360 V300" stroke="var(--bld)" stroke-width="6"/>
+  <rect x="920" y="470" width="120" height="200"/><rect x="1060" y="410" width="90" height="260"/><rect x="1170" y="480" width="130" height="190"/><rect x="1320" y="430" width="70" height="240"/><rect x="1400" y="500" width="110" height="170"/><rect x="1520" y="450" width="80" height="220"/>
+  <rect x="1190" y="440" width="44" height="40" rx="6"/><path d="M1195 480 v12 M1229 480 v12" stroke="var(--bld)" stroke-width="5"/></g>
+ <g class="win" style="fill:var(--lit)"><rect x="115" y="450" width="10" height="14"/><rect x="135" y="450" width="10" height="14"/><rect x="115" y="480" width="10" height="14"/><rect x="335" y="410" width="10" height="14"/><rect x="355" y="440" width="10" height="14"/><rect x="535" y="430" width="10" height="14"/><rect x="560" y="460" width="10" height="14"/><rect x="785" y="460" width="10" height="14"/><rect x="865" y="400" width="10" height="14"/><rect x="1075" y="440" width="10" height="14"/><rect x="1100" y="470" width="10" height="14"/><rect x="1335" y="460" width="10" height="14"/><rect x="1355" y="500" width="10" height="14"/><rect x="405" y="480" width="10" height="14"/><rect x="640" y="520" width="10" height="14"/><rect x="940" y="500" width="10" height="14"/><rect x="1420" y="530" width="10" height="14"/></g>
+ <rect x="0" y="600" width="1600" height="300" style="fill:var(--roof)"/>
+ <g style="stroke:var(--rail)" stroke-width="7"><path d="M0 560 H1600 M0 600 H1600"/></g>
+ <g style="stroke:var(--rail)" stroke-width="4"><path d="M10 560 V610"/><path d="M44 560 V610"/><path d="M78 560 V610"/><path d="M112 560 V610"/><path d="M146 560 V610"/><path d="M180 560 V610"/><path d="M214 560 V610"/><path d="M248 560 V610"/><path d="M282 560 V610"/><path d="M316 560 V610"/><path d="M350 560 V610"/><path d="M384 560 V610"/><path d="M418 560 V610"/><path d="M452 560 V610"/><path d="M486 560 V610"/><path d="M520 560 V610"/><path d="M554 560 V610"/><path d="M588 560 V610"/><path d="M622 560 V610"/><path d="M656 560 V610"/><path d="M690 560 V610"/><path d="M724 560 V610"/><path d="M758 560 V610"/><path d="M792 560 V610"/><path d="M826 560 V610"/><path d="M860 560 V610"/><path d="M894 560 V610"/><path d="M928 560 V610"/><path d="M962 560 V610"/><path d="M996 560 V610"/><path d="M1030 560 V610"/><path d="M1064 560 V610"/><path d="M1098 560 V610"/><path d="M1132 560 V610"/><path d="M1166 560 V610"/><path d="M1200 560 V610"/><path d="M1234 560 V610"/><path d="M1268 560 V610"/><path d="M1302 560 V610"/><path d="M1336 560 V610"/><path d="M1370 560 V610"/><path d="M1404 560 V610"/><path d="M1438 560 V610"/><path d="M1472 560 V610"/><path d="M1506 560 V610"/><path d="M1540 560 V610"/><path d="M1574 560 V610"/></g>
+ <g style="stroke:var(--tileln)" stroke-width="3"><path d="M800 520 L-1600 900"/><path d="M800 520 L-1340 900"/><path d="M800 520 L-1080 900"/><path d="M800 520 L-820 900"/><path d="M800 520 L-560 900"/><path d="M800 520 L-300 900"/><path d="M800 520 L-40 900"/><path d="M800 520 L220 900"/><path d="M800 520 L480 900"/><path d="M800 520 L740 900"/><path d="M800 520 L1000 900"/><path d="M800 520 L1260 900"/><path d="M800 520 L1520 900"/><path d="M800 520 L1780 900"/><path d="M800 520 L2040 900"/><path d="M800 520 L2300 900"/><path d="M800 520 L2560 900"/><path d="M800 520 L2820 900"/><path d="M800 520 L3080 900"/><path d="M0 680 H1600 M0 760 H1600 M0 860 H1600"/></g>
+</svg></div>
+<header class="hud">
+  <div class="lv"><small>EXP</small><b id="lv">Lv. 1</b><i class="xp"><span id="xp" style="width:0"></span></i></div>
+  <div class="res">
+    <span class="chip"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#ffd34d" stroke="#1d2f5a" stroke-width="1.8"/></svg><span><small>Stars</small><b id="stars">0</b></span></span>
+    <span class="chip"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#ff8a5c" stroke="#1d2f5a" stroke-width="1.8"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Snacks made</small><b id="rcount">0</b></span></span>
+    <span class="chip"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14C6 10 7 2 12 2s6 8 0 12z" fill="none" stroke="#7fe0ff" stroke-width="2"/><rect x="10.5" y="14" width="3" height="8" rx="1.5" fill="#ffd34d" stroke="#1d2f5a" stroke-width="1.2"/></svg><span><small>Tools learned</small><b id="ucount">0</b></span></span>
+  </div>
+  <button id="voiceBtn" class="hbtn" aria-pressed="true">Voice on</button>
+</header>
+<nav class="nav side" id="side" aria-label="Main"></nav>
+<section class="stage" aria-label="Abhay">
+  <span class="ear" id="ear" data-s="tap" aria-live="polite">Tap anywhere to talk</span>
+  <span class="brain" id="brain">Offline jokes</span>
+  <span class="brain" style="top:74px;font-weight:600;font-size:12px">Voice by ElevenLabs</span>
+  <div class="charbox">
+<style>
+#ab .o{stroke:#2a2230;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+#fig{transform-origin:150px 392px;animation:breathe 3.2s ease-in-out infinite}
+#head{transform-origin:150px 242px;transition:transform .3s}
+#armL{transform-origin:100px 268px;transition:transform .35s}
+#armR{transform-origin:200px 268px;transition:transform .35s}
+#bL,#bR,#pup,#eyes,.m-talk{transform-box:fill-box;transform-origin:center;transition:transform .25s}
+#eyes{animation:blink 4.6s infinite}
+.m,#lids,#hap,#shut{display:none}
+.deco>*{opacity:0;transition:opacity .3s}
+@keyframes breathe{50%{transform:translateY(3px) scaleY(.99)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes talk{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.05)}}
+@keyframes bob{50%{transform:rotate(-5deg) translateY(-5px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-28px)}}
+@keyframes hop{30%{transform:translateY(-16px)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-8deg)}}
+@keyframes wave{0%,100%{transform:rotate(-145deg)}50%{transform:rotate(-110deg)}}
+@keyframes twinkle{50%{transform:scale(.6)}}
+#ab:is([data-mood=idle],[data-mood=listening],[data-mood=talking]) .m-smile{display:inline}
+#ab:is([data-mood=laughing],[data-mood=celebrating]) .m-grin{display:inline}
+#ab[data-mood=sarcastic] .m-smirk,#ab[data-mood=surprised] .m-o,#ab[data-mood=thinking] .m-small,#ab[data-mood=confused] .m-wavy,#ab[data-mood=facepalm] .m-frown{display:inline}
+#ab[data-mood=listening] #head{animation:tilt 1.6s ease-in-out infinite}
+#ab[data-mood=listening] :is(#bL,#bR){transform:translateY(-5px)}
+#ab[data-mood=listening] #pup{transform:translateX(5px)}
+#ab[data-mood=listening] #waves{opacity:1}
+#ab[data-mood=laughing] #head{animation:bob .35s infinite}
+#ab:is([data-mood=laughing],[data-mood=celebrating]) #eyes{display:none}
+#ab:is([data-mood=laughing],[data-mood=celebrating]) #hap{display:inline}
+#ab[data-mood=laughing] #ha{opacity:1}
+#ab[data-mood=sarcastic] #bR{transform:translateY(-10px) rotate(-12deg)}
+#ab[data-mood=sarcastic] #bL{transform:translateY(4px) rotate(5deg)}
+#ab[data-mood=sarcastic] #lids{display:inline}
+#ab[data-mood=sarcastic] #pup{transform:translate(4px,3px)}
+#ab[data-mood=sarcastic] #head{transform:rotate(-3deg)}
+#ab[data-mood=surprised] :is(#bL,#bR){transform:translateY(-13px)}
+#ab[data-mood=surprised] #pup{transform:scale(.6)}
+#ab[data-mood=surprised] #fig{animation:hop .5s 1}
+#ab[data-mood=surprised] #bang{opacity:1}
+#ab[data-mood=thinking] #pup{transform:translate(6px,-8px)}
+#ab[data-mood=thinking] #bL{transform:translateY(-9px)}
+#ab[data-mood=thinking] #armR{transform:rotate(132deg)}
+#ab[data-mood=thinking] #dots{opacity:1}
+#ab[data-mood=confused] #head{transform:rotate(10deg)}
+#ab[data-mood=confused] #bL{transform:translateY(-9px) rotate(-8deg)}
+#ab[data-mood=confused] #bR{transform:translateY(4px)}
+#ab[data-mood=confused] #q{opacity:1}
+#ab[data-mood=celebrating] #fig{animation:jump .7s ease-in-out infinite}
+#ab[data-mood=celebrating] #armL{transform:rotate(132deg)}
+#ab[data-mood=celebrating] #armR{transform:rotate(-132deg)}
+#ab[data-mood=celebrating] #spark{opacity:1}
+#ab[data-mood=celebrating] #spark *{transform-box:fill-box;transform-origin:center;animation:twinkle .6s infinite}
+#ab[data-mood=facepalm] #armR{transform:rotate(178deg)}
+#ab[data-mood=facepalm] #head{transform:rotate(6deg) translateY(5px)}
+#ab[data-mood=facepalm] #bL{transform:rotate(-15deg) translateY(2px)}
+#ab[data-mood=facepalm] #bR{transform:rotate(15deg) translateY(2px)}
+#ab[data-mood=facepalm] #eyes{display:none}
+#ab[data-mood=facepalm] #shut,#ab[data-mood=facepalm] #sweat{display:inline;opacity:1}
+#ab[data-wave="1"] #armR{animation:wave .5s ease-in-out 4}
+#ab[data-talk="1"] .m{display:none!important}
+#ab[data-talk="1"] .m-talk{display:inline!important;animation:talk .24s infinite}
+</style>
+<svg id="ab" viewBox="0 0 300 400" data-mood="idle" data-talk="0" role="img" aria-label="Abhay the cartoon chef">
+ <ellipse cx="150" cy="390" rx="92" ry="9" fill="#000" opacity=".18"/>
+ <g id="fig">
+  <rect class="o" x="135" y="226" width="30" height="34" fill="#d99566"/>
+  <g id="armL"><path d="M100 268 Q80 300 82 342" fill="none" stroke="#2a2230" stroke-width="32" stroke-linecap="round"/><path d="M100 268 Q80 300 82 342" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><circle class="o" cx="82" cy="350" r="13" fill="url(#sk1)"/></g>
+  <path class="o" d="M98 262 Q150 248 202 262 L222 382 Q150 396 78 382 Z" fill="url(#gWhite)"/>
+  <path d="M150 300 V385" stroke="#e7e0d4" stroke-width="3"/>
+  <g fill="#2a2230"><circle cx="136" cy="310" r="4.5"/><circle cx="164" cy="310" r="4.5"/><circle cx="136" cy="340" r="4.5"/><circle cx="164" cy="340" r="4.5"/></g>
+  <path class="o" d="M116 254 Q150 268 184 254 L150 304 Z" fill="#e8432f"/>
+  <circle class="o" cx="150" cy="263" r="10" fill="#c9301f"/>
+  <g id="head">
+   <circle class="o" cx="89" cy="184" r="13" fill="url(#sk1)"/><circle class="o" cx="211" cy="184" r="13" fill="url(#sk1)"/>
+   <circle class="o" cx="150" cy="180" r="62" fill="url(#sk1)"/>
+   <circle cx="110" cy="204" r="10" fill="#f0727a" opacity=".45"/><circle cx="190" cy="204" r="10" fill="#f0727a" opacity=".45"/>
+   <g id="eyes"><ellipse class="o" cx="128" cy="170" rx="15" ry="18" fill="#fff"/><ellipse class="o" cx="172" cy="170" rx="15" ry="18" fill="#fff"/>
+    <g id="pup"><circle cx="130" cy="173" r="8" fill="#2a2230"/><circle cx="174" cy="173" r="8" fill="#2a2230"/><circle cx="133" cy="169" r="2.6" fill="#fff"/><circle cx="177" cy="169" r="2.6" fill="#fff"/></g></g>
+   <g id="lids"><path class="o" d="M112 170 A16 18 0 0 1 144 170 Z" fill="#e0996a"/><path class="o" d="M156 170 A16 18 0 0 1 188 170 Z" fill="#e0996a"/></g>
+   <g id="hap" fill="none" stroke="#2a2230" stroke-width="5" stroke-linecap="round"><path d="M114 174 Q128 158 142 174"/><path d="M158 174 Q172 158 186 174"/></g>
+   <g id="shut" fill="none" stroke="#2a2230" stroke-width="5" stroke-linecap="round"><path d="M115 172 Q128 178 141 172"/><path d="M159 172 Q172 178 185 172"/></g>
+   <path id="bL" d="M110 143 Q127 132 144 141" fill="none" stroke="#3a2a22" stroke-width="7" stroke-linecap="round"/>
+   <path id="bR" d="M156 141 Q173 132 190 143" fill="none" stroke="#3a2a22" stroke-width="7" stroke-linecap="round"/>
+   <ellipse cx="150" cy="191" rx="8" ry="6" fill="#d4825a"/>
+   <path d="M150 200 C142 193 126 191 116 199 C111 203 112 208 118 206 C127 201 139 204 150 206 C161 204 173 201 182 206 C188 208 189 203 184 199 C174 191 158 193 150 200 Z" fill="#3a2a22"/>
+   <path class="m m-smile" d="M132 218 Q150 234 168 218" fill="none" stroke="#2a2230" stroke-width="5" stroke-linecap="round"/>
+   <g class="m m-grin"><path class="o" d="M126 215 Q150 250 174 215 Z" fill="#7a1f2b"/><ellipse cx="150" cy="234" rx="11" ry="5" fill="#f27a8a"/></g>
+   <path class="m m-smirk" d="M134 223 Q156 228 172 212" fill="none" stroke="#2a2230" stroke-width="5" stroke-linecap="round"/>
+   <ellipse class="m m-o" cx="150" cy="226" rx="9" ry="12" fill="#7a1f2b" stroke="#2a2230" stroke-width="3"/>
+   <ellipse class="m m-small" cx="157" cy="222" rx="5" ry="4" fill="#7a1f2b"/>
+   <path class="m m-wavy" d="M131 224 q6 -6 12 0 t12 0 t12 0" fill="none" stroke="#2a2230" stroke-width="5" stroke-linecap="round"/>
+   <path class="m m-frown" d="M134 228 Q150 214 166 228" fill="none" stroke="#2a2230" stroke-width="5" stroke-linecap="round"/>
+   <ellipse class="m m-talk" cx="150" cy="222" rx="12" ry="9" fill="#7a1f2b" stroke="#2a2230" stroke-width="3"/>
+   <g transform="rotate(-6 150 110)">
+    <g fill="#fff" stroke="#2a2230" stroke-width="8"><circle cx="110" cy="92" r="28"/><circle cx="190" cy="92" r="28"/><circle cx="128" cy="58" r="30"/><circle cx="172" cy="58" r="30"/><circle cx="150" cy="36" r="32"/><circle cx="150" cy="76" r="38"/></g>
+    <g fill="#fff"><circle cx="110" cy="92" r="28"/><circle cx="190" cy="92" r="28"/><circle cx="128" cy="58" r="30"/><circle cx="172" cy="58" r="30"/><circle cx="150" cy="36" r="32"/><circle cx="150" cy="76" r="38"/></g>
+    <path d="M124 52 q10 -10 22 -4 M160 30 q8 4 10 12" fill="none" stroke="#e7e0d4" stroke-width="4" stroke-linecap="round"/>
+    <rect class="o" x="96" y="106" width="108" height="28" rx="9" fill="#fff"/>
+    <path d="M124 111v19M150 111v19M176 111v19" stroke="#e1d8c8" stroke-width="3"/>
+   </g>
+  </g>
+  <g id="armR"><path d="M200 268 Q220 300 218 342" fill="none" stroke="#2a2230" stroke-width="32" stroke-linecap="round"/><path d="M200 268 Q220 300 218 342" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><circle class="o" cx="218" cy="350" r="13" fill="url(#sk1)"/></g>
+ </g>
+ <g class="deco">
+  <text id="q" x="226" y="118" font-size="56" font-weight="800" fill="#e8432f" stroke="#2a2230" stroke-width="2" font-family="Baloo 2">?</text>
+  <g id="dots" fill="#fff" stroke="#2a2230" stroke-width="3"><circle cx="222" cy="124" r="6"/><circle cx="240" cy="100" r="9"/><circle cx="262" cy="70" r="14"/></g>
+  <g id="spark" fill="#f6b72d" stroke="#2a2230" stroke-width="2.5"><path d="M40 90l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M258 60l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><path d="M262 220l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M30 230l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+  <path id="sweat" d="M214 128c6 10 10 14 10 20a10 10 0 0 1-20 0c0-6 4-10 10-20z" fill="#7cc8f5" stroke="#2a2230" stroke-width="3"/>
+  <g id="waves" fill="none" stroke="#e8432f" stroke-width="5" stroke-linecap="round"><path d="M232 170q8 14 0 28"/><path d="M246 160q14 24 0 48"/></g>
+  <text id="ha" x="214" y="120" font-size="34" font-weight="800" fill="#e8432f" stroke="#2a2230" stroke-width="1.5" font-family="Baloo 2" transform="rotate(12 230 110)">HA!</text>
+  <text id="bang" x="232" y="120" font-size="56" font-weight="800" fill="#f6b72d" stroke="#2a2230" stroke-width="2" font-family="Baloo 2">!</text>
+ </g>
+</svg>
+  <div class="counter" aria-hidden="true"></div>
+  </div>
+</section>
+<div class="dialog" id="dialog">
+  <span class="who">ABHAY</span>
+  <div class="bubble" id="bubble" aria-live="polite">Psst. Tap the big button so I can start talking. I've been rehearsing.</div>
+  <form class="chat" id="chat" autocomplete="off">
+    <button type="button" class="talkb" id="talkBtn" aria-label="Talk to Abhay"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4" fill="#fff" stroke="#1d2f5a" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="#1d2f5a" stroke-width="2.4" stroke-linecap="round"/></svg><span id="talkLbl">Talk</span></button>
+    <input id="msg" placeholder="Say something, or just talk…" aria-label="Message to Abhay" maxlength="200">
+    <button class="send" aria-label="Send"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l18-8-6 18-3-7z" fill="#fff" stroke="#1d2f5a" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  </form>
+  <div class="chips" id="chips"></div>
+</div>
+<style>
+.panel{border:3px solid var(--line);border-radius:26px;background:var(--panel);overflow:auto;padding:clamp(16px,2.2vw,28px);position:relative}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:3px solid var(--line);border-radius:22px;padding:16px;min-height:190px;box-shadow:0 6px 0 var(--line);color:#2a2230;transition:transform .12s}
+.tile:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.tile b{font-size:24px;line-height:1.1;margin-top:auto}.tile small{font-size:15px;font-weight:600;opacity:.8}
+.t1{background:#ff8a6b}.t2{background:#7fd6b4}.t3{background:#8fb7ff}
+.plate{display:inline-grid;place-items:center;background:#fff6e3;border:3px solid var(--line);border-radius:50%;padding:6px;flex:none}
+.cluster{display:flex}.cluster .plate+.plate{margin-left:-12px}
+.tip{margin-top:18px;border:3px dashed var(--soft);border-radius:18px;padding:12px 16px}
+.tip b{color:var(--tom)}
+.list{display:grid;gap:12px}
+.rcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:3px solid var(--line);border-radius:20px;background:var(--card);padding:12px 14px;box-shadow:0 5px 0 var(--line)}
+.rcard b{font-size:22px;display:block;line-height:1.1}.rcard small{color:var(--soft);font-weight:600;font-size:15px}
+.badge{font-size:14px;font-weight:800;background:var(--mint);color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ph h2{margin:0;font-size:clamp(24px,2.6vw,32px);flex:1}
+.cnt{font-weight:800;color:var(--soft)}
+.bar{height:14px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);margin-bottom:14px}.bar i{display:block;height:100%;background:var(--mint);transition:width .4s}
+.step{border:3px solid var(--line);border-radius:24px;background:var(--card);padding:18px;display:grid;gap:12px;justify-items:center;text-align:center}
+.step.grown{background:light-dark(#fff3c4,#4a3d24)}
+.gbadge{margin:0;background:var(--tur);color:#2a2230;border:2px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:800}
+.icons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stxt{font-size:clamp(21px,2.2vw,27px);font-weight:700;line-height:1.25;margin:0;max-width:30ch}
+.timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;align-content:center;border:3px solid var(--line);background:conic-gradient(var(--mint) calc(var(--p)*1%),var(--card) 0)}
+.ring b{font-size:30px;line-height:1;background:var(--card);border-radius:50%;width:60px;height:60px;display:grid;place-items:center}
+.ring small{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .big{margin-left:auto}
+.need{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0 4px}
+.need div{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:15px;gap:4px}
+h3{font-size:20px;margin:14px 0 4px}
+.q{border:3px solid var(--line);border-radius:24px;background:var(--card);padding:18px;display:grid;justify-items:center;gap:10px;text-align:center}
+.q p{font-size:clamp(22px,2.3vw,28px);font-weight:700;margin:0;line-height:1.2}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.opt{min-height:70px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:21px;font-weight:800;box-shadow:0 5px 0 var(--line)}
+.opt.ok{background:var(--mint);color:#fff}.opt.no{background:var(--tom);color:#fff}
+.fact{font-size:18px;font-weight:600;margin:12px 0 0;min-height:1.4em}
+.score{font-weight:800;font-size:18px}
+.end{text-align:center;display:grid;gap:10px;justify-items:center}
+.big-n{font-size:clamp(56px,8vw,96px);font-weight:800;line-height:1;color:var(--tom)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.box{border:3px solid var(--line);border-radius:18px;background:var(--card);padding:12px 14px}
+.box h3{margin:0 0 6px;font-size:18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);padding:2px 12px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.gate{display:grid;gap:12px;max-width:420px}
+.gate input,.box input{min-height:52px;border-radius:14px;border:3px solid var(--line);padding:4px 14px;font-size:20px;background:var(--card);width:100%}
+.note{font-size:15px;color:var(--soft);font-weight:600}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.mrow{display:flex;justify-content:space-between;gap:8px}.mrow b{white-space:nowrap}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:50;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(34,26,44,.55);z-index:40;padding:16px}
+.start .card{background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);max-width:520px;width:100%;display:grid;gap:14px;box-shadow:0 8px 0 var(--line)}
+.start h1{font-size:clamp(34px,4vw,52px);line-height:1.05;margin:0}
+.start input{min-height:56px;border-radius:16px;border:3px solid var(--line);padding:4px 16px;font-size:22px;background:var(--card)}
+.panel>*{animation:rise .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.chef{width:100%;height:auto;overflow:visible;display:block}
+.chef .ey{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.chef .mo{transform-box:fill-box;transform-origin:center}
+.chef.talking .mo{animation:talk .24s infinite}
+.chef .cf{transform-origin:100px 290px}
+.c-dadi .aR{transform:rotate(-150deg);animation:wag 1.1s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-170deg)}}
+.c-chotu .cf{animation:hop2 .9s ease-in-out infinite}
+@keyframes hop2{50%{transform:translateY(-6px)}}
+.c-chotu .aR{transform:rotate(-128deg);animation:stir 1.4s ease-in-out infinite}
+@keyframes stir{50%{transform:rotate(-98deg)}}
+.c-prof .hd{animation:nod 2.6s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(4deg)}}
+.c-prof .bulb{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.25}50%{opacity:1}}
+.c-laddoo .belly{transform-origin:100px 255px;animation:jig 1.2s ease-in-out infinite}
+@keyframes jig{50%{transform:scale(1.04,.97)}}
+.c-laddoo .tray{animation:trayb 1.2s ease-in-out infinite}
+@keyframes trayb{50%{transform:translateY(-3px)}}
+.c-didi .tap{animation:tap .7s ease-in-out infinite}
+@keyframes tap{50%{transform:rotate(-16deg)}}
+.c-didi .brR{transform-box:fill-box;transform-origin:center;animation:raise 3s ease-in-out infinite}
+@keyframes raise{0%,70%,100%{transform:none}80%,90%{transform:translateY(-5px) rotate(-8deg)}}
+.c-didi .braid{animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.chef.act .cf{animation:bigjump .55s ease-in-out 2}
+@keyframes bigjump{40%{transform:translateY(-34px) scale(1.04)}70%{transform:translateY(0) scale(1.06,.94)}}
+.c-dadi.act .hd{animation:shake .25s 5}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.c-prof.act .bulb{animation:flash .18s 8}
+@keyframes flash{50%{opacity:.1}}
+.c-laddoo.act .lad{transform-box:fill-box;transform-origin:center;animation:laddhop .35s 4}
+@keyframes laddhop{50%{transform:translateY(-10px) rotate(20deg)}}
+.c-didi.act .braid{animation:flick .45s 2}
+@keyframes flick{50%{transform:rotate(-28deg)}}
+.c-didi.act .eyL{animation:wink .5s 2}
+@keyframes wink{50%{transform:scaleY(.1)}}
+.chef.oops .cf{animation:shake2 .35s 3}
+@keyframes shake2{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+.chef.dance .cf{animation:dance .5s ease-in-out infinite}
+@keyframes dance{25%{transform:rotate(-7deg) translateY(-10px)}75%{transform:rotate(7deg) translateY(-10px)}}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;align-items:end;padding:16px 12px 14px;border-radius:22px;background:repeating-linear-gradient(0deg,transparent 0 46px,var(--tile) 46px 49px),repeating-linear-gradient(90deg,transparent 0 46px,var(--tile) 46px 49px),var(--wall);border:3px solid var(--line)}
+.crew .card{border:0;background:none;padding:0;display:grid;justify-items:center;gap:0;text-align:center;animation:rise .5s both;animation-delay:calc(var(--i)*90ms);color:var(--ink);padding-bottom:0}
+.crew .card .chef{max-width:180px}.crew .card b{font-size:17px;line-height:1.2;margin-top:2px;background:#2a2230;color:#fff;border-radius:999px;padding:1px 12px}.crew .card small{font-size:14px;font-weight:700}
+.crew .card .chef{transition:transform .15s}.crew .card:hover .chef{transform:translateY(-4px)}
+.cbub{position:relative;border:3px solid var(--line);border-radius:20px;background:var(--card);padding:10px 16px;font-size:19px;font-weight:600;margin-bottom:14px;min-height:58px;box-shadow:0 4px 0 var(--line)}
+.cbub b{color:var(--tom)}
+.gwrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:end}
+.host{display:grid;gap:6px;justify-items:center}
+.hname{font-size:14px;font-weight:800;text-align:center;line-height:1.1}
+.dtip{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.mini{border:0;background:none;padding:0}
+.dancer{width:150px}
+@media (max-width:700px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.gwrap{grid-template-columns:90px minmax(0,1fr)}}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr);height:auto}.panel{overflow:visible}}
+@media (max-width:600px){.logo small{display:none}.rcard{grid-template-columns:minmax(0,1fr)}.rcard .cluster{display:none}.row .big{margin-left:0;width:100%}}
+</style>
+<style>
+.panel{grid-area:panel;background:var(--win);border:3px solid var(--line);border-radius:4px 26px 4px 26px;box-shadow:6px 6px 0 rgba(18,36,78,.3);min-height:0}
+.panel h2{font-style:italic;font-weight:800;background:linear-gradient(transparent 70%,rgba(127,224,255,.6) 70%);display:inline-block;padding-right:8px}
+.panel.board{background:none;border:0;box-shadow:none;padding:0;overflow:visible}
+.menu{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.mtitle{font:400 clamp(34px,4vw,52px)/1 "Bungee",sans-serif!important;color:#fff;margin:0!important;background:none!important;-webkit-text-stroke:3px #1d2f5a;paint-order:stroke fill;text-shadow:4px 4px 0 rgba(18,36,78,.35);transform:rotate(-4deg);transform-origin:left}
+.tiles2{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"cook games crew" "cook sci talk";gap:14px;min-height:300px}
+.t2{position:relative;overflow:hidden;border:4px solid #fff;outline:3px solid var(--line);transform:skewX(-6deg);padding:0;text-align:left;color:#fff;min-height:130px;
+ background:radial-gradient(rgba(255,255,255,.28) 1.4px,transparent 1.6px) 0 0/10px 10px,linear-gradient(135deg,var(--a),var(--b));box-shadow:6px 6px 0 rgba(18,36,78,.35);transition:transform .12s,filter .12s}
+.t2:hover{filter:brightness(1.07);transform:skewX(-6deg) translateY(-3px)}.t2:active{transform:skewX(-6deg) scale(.97)}
+.t2 .art{position:absolute;right:-6%;bottom:-12%;width:86%;transform:skewX(6deg)}
+.t2.cook .art{width:150%;bottom:-6%;right:-34%}
+.t2 .art.two{display:flex;width:112%;right:-18%;bottom:-14%}.t2 .art.two .chef{width:58%;margin-left:-14%}
+.t2 b{position:absolute;left:14px;bottom:8px;font:800 italic clamp(20px,2vw,28px)/1 "Baloo 2";-webkit-text-stroke:5px #1d2f5a;paint-order:stroke fill;transform:skewX(6deg);z-index:2}
+.t2 small{position:absolute;left:16px;top:10px;font-weight:800;font-size:14px;background:rgba(18,36,78,.75);padding:0 8px;transform:skewX(6deg)}
+.t2 .bang{top:6px;right:8px;width:28px;height:28px;font-size:18px;line-height:24px;transform:skewX(6deg);z-index:3}
+.tipline{display:flex;align-items:center;gap:10px;background:var(--win);border:3px solid var(--line);border-radius:4px 18px 4px 18px;padding:6px 12px;margin:0;font-weight:700}
+.tipline .mini{width:44px;flex:none}
+@media (max-width:600px){.tiles2{grid-template-columns:1fr 1fr;grid-template-areas:"cook cook" "games crew" "sci talk"}.t2.cook .art{width:58%;bottom:-48%;right:-4%}}
+</style>
+<section class="panel board" id="panel" aria-live="polite"></section>
+</div>
+
+<div class="start" id="start">
+  <form class="card" id="startForm">
+    <h1>Hi! I'm Abhay.</h1>
+    <p style="margin:0;font-size:19px;font-weight:600">The funniest chef you'll ever meet. Also the most modest. Let's cook snacks, play kitchen games and make your grown-ups proud.</p>
+    <label for="nameIn" style="font-weight:800">What's your name, chef?</label>
+    <input id="nameIn" maxlength="24" placeholder="Type your name" autocomplete="off">
+    <div id="codeWrap" hidden style="gap:6px"><label for="codeIn" style="font-weight:800">Grown-up's access code</label><input id="codeIn" maxlength="64" autocomplete="off" type="password"></div>
+    <button class="btn big">Let's cook!</button>
+    <p class="note" style="margin:0">Tablet tip: turn sideways. Allow the microphone, then just talk. Abhay keeps listening, and you can interrupt him anytime.</p>
+  </form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const MOODS=["idle","listening","talking","laughing","sarcastic","surprised","thinking","confused","celebrating","facepalm"];
+
+let S={name:"",stars:0,done:{},best:{},ut:[],voice:true,sass:"cheeky",vmode:"studio",vname:"",cvoice:"",hero:true,met:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem("abhay-v1")||"{}"))}catch(e){}
+S.vmode="handsfree";S.cvoice="";
+const save=()=>{try{localStorage.setItem("abhay-v1",JSON.stringify(S))}catch(e){}hud()};
+function hud(){const lv=1+Math.floor(S.stars/6);$("#stars").textContent=S.stars;$("#lv").textContent="Lv. "+lv;$("#xp").style.width=(S.stars%6)/6*100+"%";
+  $("#rcount").textContent=Object.values(S.done).reduce((a,b)=>a+b,0);$("#ucount").textContent=S.ut.length;
+  const bang={recipes:!Object.keys(S.done).length,games:Object.keys(S.best).length<3,crew:!S.met};
+  $("#side").innerHTML=[["home","Home","plate"],["recipes","Cook","bowl"],["games","Games","whisk"],["crew","Crew","hair"],["parent","Parent","board"]].map(([g,l,k])=>`<button data-go="${g}"><span class="sic">${icon(k,40)}${bang[g]?'<i class="bang">!</i>':""}</span><span>${l}</span></button>`).join("");
+  if(typeof setNav==="function")try{setNav()}catch(e){}}
+
+/* ---------- icons ---------- */
+const IC={
+soap:'<rect x="12" y="30" width="40" height="22" rx="9" fill="#9fd8f5"/><circle cx="22" cy="20" r="7" fill="#e6f6ff"/><circle cx="37" cy="14" r="5" fill="#e6f6ff"/><circle cx="46" cy="24" r="6" fill="#e6f6ff"/>',
+bowl:'<path d="M6 28h52c0 16-11 26-26 26S6 44 6 28z" fill="#2f6fd6"/><path d="M14 36h36" stroke="#fff" opacity=".5"/>',
+spoon:'<g transform="rotate(40 32 32)"><ellipse cx="32" cy="16" rx="10" ry="13" fill="#d7dde4"/><rect x="28" y="28" width="8" height="30" rx="4" fill="#f6b72d"/></g>',
+butterknife:'<g transform="rotate(-35 32 32)"><rect x="4" y="26" width="32" height="12" rx="6" fill="#d7dde4"/><rect x="34" y="25" width="26" height="14" rx="5" fill="#f6b72d"/></g>',
+knife:'<g transform="rotate(-35 32 32)"><path d="M2 33 L36 25 L36 39 L10 38z" fill="#eef2f6"/><rect x="36" y="25" width="24" height="14" rx="4" fill="#3a2a22"/></g>',
+board:'<rect x="6" y="14" width="46" height="38" rx="9" fill="#d9a066"/><rect x="50" y="26" width="10" height="14" rx="5" fill="#d9a066"/><path d="M14 22h30" stroke="#b97f45"/>',
+plate:'<ellipse cx="32" cy="34" rx="27" ry="19" fill="#fff"/><ellipse cx="32" cy="34" rx="16" ry="10" fill="#f1ece4"/>',
+banana:'<path d="M10 34c8 16 34 18 44-6 2-5-3-7-5-3-8 14-26 16-35 6z" fill="#f7d54a"/><path d="M50 26l4-8" stroke-width="4"/>',
+apple:'<path d="M32 22c-8-6-22-2-22 12 0 13 9 22 15 22 3 0 5-2 7-2s4 2 7 2c6 0 15-9 15-22 0-14-14-18-22-12z" fill="#e8432f"/><path d="M32 22c0-6 2-10 6-13" fill="none"/><path d="M37 14c6-5 13-3 13-3-2 7-9 7-13 3z" fill="#3f9b4f"/>',
+pomegranate:'<circle cx="32" cy="36" r="20" fill="#c62845"/><path d="M25 18l3 6h8l3-6-5 3-2-5-2 5z" fill="#c62845"/><g fill="#ff9fb0" stroke="none"><circle cx="25" cy="36" r="3"/><circle cx="35" cy="31" r="3"/><circle cx="35" cy="42" r="3"/><circle cx="43" cy="36" r="2.5"/></g>',
+lemon:'<ellipse cx="32" cy="34" rx="22" ry="16" fill="#ffe14d"/><path d="M10 34H5M54 34h5"/><ellipse cx="26" cy="29" rx="6" ry="3" fill="#fff6b0" stroke="none"/>',
+masala:'<rect x="19" y="22" width="26" height="32" rx="6" fill="#f08a24"/><rect x="17" y="12" width="30" height="11" rx="4" fill="#d7dde4"/><g fill="#2a2230" stroke="none"><circle cx="26" cy="17" r="1.6"/><circle cx="32" cy="17" r="1.6"/><circle cx="38" cy="17" r="1.6"/></g><rect x="24" y="32" width="16" height="12" rx="2" fill="#fff6e3"/>',
+bread:'<path d="M12 54V30c-7-3-7-18 7-18h26c14 0 14 15 7 18v24z" fill="#d9954a"/><path d="M17 50V31c-4-2-4-13 5-13h20c9 0 9 11 5 13v19z" fill="#fde7bd" stroke="none"/>',
+butter:'<path d="M8 38l10-14h38l-10 14z" fill="#fff2a8"/><path d="M8 38h38v12H8zM46 38l10-14v12L46 50z" fill="#ffe36e"/>',
+cucumber:'<rect x="4" y="24" width="50" height="16" rx="8" fill="#3f9b4f" transform="rotate(-22 30 32)"/><circle cx="48" cy="46" r="11" fill="#c9eab0"/><circle cx="48" cy="46" r="5" fill="#e9f7dc" stroke="none"/>',
+tomato:'<circle cx="32" cy="37" r="20" fill="#e8432f"/><path d="M23 18l9 6 9-6-4 9h-10z" fill="#3f9b4f"/><ellipse cx="24" cy="32" rx="5" ry="3" fill="#ff8f7a" stroke="none"/>',
+cheese:'<path d="M6 44l46-20v20z" fill="#ffd34d"/><path d="M6 44h46v9H6z" fill="#f7b928"/><circle cx="36" cy="37" r="3" fill="#f7b928"/><circle cx="26" cy="40" r="2" fill="#f7b928"/>',
+grater:'<path d="M17 56l5-40h20l5 40z" fill="#d7dde4"/><rect x="25" y="6" width="14" height="10" rx="3" fill="#1f9e74"/><g fill="#2a2230" stroke="none"><circle cx="28" cy="28" r="2"/><circle cx="36" cy="28" r="2"/><circle cx="27" cy="38" r="2"/><circle cx="37" cy="38" r="2"/><circle cx="26" cy="48" r="2"/><circle cx="38" cy="48" r="2"/></g>',
+murmura:'<path d="M6 32h52c0 14-11 22-26 22S6 46 6 32z" fill="#2f6fd6"/><g fill="#fffaf0"><ellipse cx="18" cy="28" rx="6" ry="4"/><ellipse cx="30" cy="24" rx="6" ry="4"/><ellipse cx="42" cy="27" rx="6" ry="4"/><ellipse cx="24" cy="18" rx="5" ry="3.5"/><ellipse cx="37" cy="17" rx="5" ry="3.5"/></g>',
+onion:'<path d="M32 10c-2 9-21 13-21 29 0 10 9 17 21 17s21-7 21-17c0-16-19-20-21-29z" fill="#b5527a"/><path d="M32 18c-6 8-10 18-6 36M32 18c6 8 10 18 6 36" fill="none" stroke="#8a3a5c"/>',
+potato:'<path d="M10 36c0-14 14-21 27-19s17 11 15 21-12 17-25 15S10 47 10 36z" fill="#c99a5b"/><g fill="#8a6634" stroke="none"><circle cx="24" cy="32" r="2"/><circle cx="38" cy="28" r="2"/><circle cx="34" cy="42" r="2"/></g>',
+coriander:'<path d="M32 58V30M32 40l-12-8M32 36l12-8" fill="none" stroke="#2f7d3c"/><g fill="#4caf50"><circle cx="18" cy="28" r="9"/><circle cx="46" cy="26" r="9"/><circle cx="32" cy="20" r="10"/></g>',
+carrot:'<path d="M47 17c-4-4-10-2-14 2L11 51c-2 3 1 5 4 3l30-23c4-4 6-10 2-14z" fill="#f08a24"/><path d="M47 17l6-9M47 17l11-2M47 17l2-11" stroke="#3f9b4f" stroke-width="4"/>',
+whisk:'<rect x="28" y="40" width="8" height="20" rx="4" fill="#f6b72d"/><path d="M32 41C18 31 20 5 32 5s14 26 0 36zM32 41c-6-10-6-36 0-36s6 26 0 36z" fill="none" stroke="#7d8895" stroke-width="3"/>',
+ladle:'<path d="M48 6L36 36" stroke="#7d8895" stroke-width="6"/><path d="M12 34h30c0 11-6 18-15 18s-15-7-15-18z" fill="#d7dde4"/>',
+rollingpin:'<g transform="rotate(-25 32 32)"><rect x="14" y="25" width="36" height="14" rx="7" fill="#d9a066"/><rect x="2" y="29" width="13" height="6" rx="3" fill="#b97f45"/><rect x="49" y="29" width="13" height="6" rx="3" fill="#b97f45"/></g>',
+peeler:'<rect x="27" y="32" width="10" height="26" rx="5" fill="#1f9e74"/><path d="M22 8h20v24H22z" fill="none" stroke="#7d8895" stroke-width="4"/><path d="M28 14h8" stroke="#7d8895" stroke-width="3"/>',
+cup:'<path d="M14 16h32l-4 38H18z" fill="#bfe3ff"/><path d="M46 22c9 0 9 16-2 16" fill="none"/><path d="M20 28h8M20 37h8M20 46h8" stroke="#2f6fd6"/>',
+strainer:'<circle cx="26" cy="34" r="18" fill="#d7dde4"/><path d="M44 34h16" stroke-width="6"/><g fill="#7d8895" stroke="none"><circle cx="20" cy="30" r="2"/><circle cx="28" cy="28" r="2"/><circle cx="24" cy="38" r="2"/><circle cx="32" cy="36" r="2"/></g>',
+spatula:'<rect x="18" y="6" width="22" height="24" rx="5" fill="#d7dde4"/><path d="M24 12v12M29 12v12M34 12v12" stroke="#7d8895" stroke-width="2"/><rect x="25" y="30" width="8" height="28" rx="4" fill="#e8432f"/>',
+tongs:'<path d="M18 6Q28 30 26 58M46 6Q36 30 38 58" fill="none" stroke="#7d8895" stroke-width="6"/><path d="M18 6Q32 0 46 6" fill="none" stroke="#7d8895" stroke-width="6"/>',
+stove:'<path d="M32 6c6 10 17 16 17 31a17 17 0 0 1-34 0c0-8 6-12 6-18 4 4 6 6 6 10 2-8 5-14 5-23z" fill="#ff7a2f"/><path d="M32 32c4 6 8 8 8 14a8 8 0 0 1-16 0c0-4 4-8 8-14z" fill="#ffd34d"/>',
+plug:'<rect x="17" y="20" width="30" height="22" rx="7" fill="#d7dde4"/><path d="M25 20V8M39 20V8M32 42v16" stroke-width="5"/><path d="M52 40c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z" fill="#5fb8f5"/>',
+spill:'<path d="M32 6c9 15 17 23 17 34a17 17 0 0 1-34 0c0-11 8-19 17-34z" fill="#5fb8f5"/><ellipse cx="26" cy="38" rx="4" ry="7" fill="#bfe6ff" stroke="none"/>',
+chutney:'<path d="M8 30h48c0 14-10 22-24 22S8 44 8 30z" fill="#fff"/><ellipse cx="32" cy="30" rx="24" ry="6" fill="#3f9b4f"/>',
+sev:'<path d="M8 22q6-8 12 0t12 0 12 0 12 0M8 34q6-8 12 0t12 0 12 0 12 0M8 46q6-8 12 0t12 0 12 0 12 0" fill="none" stroke="#e0a21a" stroke-width="5"/>',
+hair:'<circle cx="32" cy="24" r="14" fill="#e9a877"/><path d="M18 22c0-14 28-14 28 0-4-4-10-6-14-6s-10 2-14 6z" fill="#3a2a22"/><path d="M44 30c8 2 10 10 6 14" fill="none" stroke="#e8432f" stroke-width="4"/><path d="M14 58c0-12 8-18 18-18s18 6 18 18z" fill="#2f6fd6"/>'
+};
+const icon=(k,s=64)=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><g stroke="#2a2230" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${IC[k]||""}</g></svg>`;
+const plate=(k,s=56)=>`<span class="plate">${icon(k,s)}</span>`;
+
+/* ---------- chef crew (original characters) ---------- */
+const O='stroke="#2a2230" stroke-width="3" stroke-linejoin="round"';
+const eye=(x,y,r,c="")=>`<g class="ey ${c}"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.15}" fill="#fff" ${O}/><circle cx="${x+1}" cy="${y+2}" r="${r*.55}" fill="#2a2230"/><circle cx="${x+2.4}" cy="${y-.4}" r="${r*.2}" fill="#fff"/></g>`;
+const arm=(c,x0,y0,x1,y1,col,sk,pre="",post="")=>`<g class="${c}" style="transform-origin:${x0}px ${y0}px"><path d="M${x0} ${y0} L${x1} ${y1}" stroke="#2a2230" stroke-width="20" stroke-linecap="round"/><path d="M${x0} ${y0} L${x1} ${y1}" stroke="${col}" stroke-width="14" stroke-linecap="round"/>${pre}<circle cx="${x1}" cy="${y1+4}" r="9" fill="url(#${sk})" ${O}/>${post}</g>`;
+const puffs=(list)=>`<g fill="#fff" stroke="#2a2230" stroke-width="7">${list.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g><g fill="#fff">${list.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`;
+const BODY={
+dadi:()=>`<path d="M66 232 L58 282 H142 L134 232Z" fill="url(#gTeal)" ${O}/>
+<ellipse cx="84" cy="284" rx="13" ry="6" fill="#8a5a2b" ${O}/><ellipse cx="116" cy="284" rx="13" ry="6" fill="#8a5a2b" ${O}/>
+${arm("aL",68,156,60,218,"#8e2c45","sk2","",`<rect x="46" y="222" width="20" height="24" rx="4" fill="#f08a24" ${O}/><rect x="44" y="216" width="24" height="8" rx="3" fill="#d7dde4" ${O}/>`)}
+<path d="M64 150 Q100 136 136 150 L140 238 Q100 248 60 238Z" fill="url(#gMaroon)" ${O}/>
+<path d="M68 148 L88 142 L140 222 L134 238Z" fill="url(#gTeal)" ${O}/>
+${arm("aR",132,156,142,222,"#8e2c45","sk2","",`<rect x="139" y="226" width="7" height="16" rx="3.5" fill="url(#sk2)" ${O}/>`)}
+<g class="hd" style="transform-origin:100px 142px">
+<circle cx="55" cy="100" r="9" fill="url(#sk2)" ${O}/><circle cx="145" cy="100" r="9" fill="url(#sk2)" ${O}/>
+<circle cx="55" cy="113" r="3.5" fill="#f6b72d" stroke="#2a2230" stroke-width="1.5"/><circle cx="145" cy="113" r="3.5" fill="#f6b72d" stroke="#2a2230" stroke-width="1.5"/>
+<circle cx="100" cy="98" r="46" fill="url(#sk2)" ${O}/>
+<path d="M54 94 Q54 50 100 50 Q146 50 146 94 Q132 66 100 66 Q68 66 54 94Z" fill="#cfcbd6" ${O}/>
+<circle cx="100" cy="42" r="17" fill="#cfcbd6" ${O}/>
+<g transform="rotate(-14 100 22)">${puffs([[91,18,9],[109,18,9],[100,11,10]])}<rect x="88" y="21" width="24" height="9" rx="3" fill="#fff" ${O}/></g>
+<circle cx="100" cy="77" r="3.5" fill="#e8432f"/>
+${eye(84,98,6)}${eye(116,98,6)}
+<g fill="none" stroke="#2a2230" stroke-width="3"><circle cx="84" cy="98" r="13"/><circle cx="116" cy="98" r="13"/><path d="M97 97h6"/></g>
+<path d="M73 82 Q84 77 95 82M105 82 Q116 77 127 82" stroke="#8f8a99" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<circle cx="72" cy="118" r="7" fill="#f0727a" opacity=".4"/><circle cx="128" cy="118" r="7" fill="#f0727a" opacity=".4"/>
+<ellipse cx="100" cy="111" rx="6" ry="4.5" fill="#c98a62"/>
+<g class="mo"><path d="M86 122 Q100 137 114 122Z" fill="#7a1f2b" ${O}/></g></g>`,
+chotu:()=>`<rect x="80" y="244" width="14" height="34" rx="6" fill="url(#sk3)" ${O}/><rect x="106" y="244" width="14" height="34" rx="6" fill="url(#sk3)" ${O}/>
+<path d="M70 232 H130 L132 258 H104 L100 248 L96 258 H68Z" fill="url(#gBlue)" ${O}/>
+<path d="M72 286 q0-11 12-11h6q8 0 8 11z" fill="#e8432f" ${O}/><path d="M102 286 q0-11 8-11h6q12 0 12 11z" fill="#e8432f" ${O}/>
+${arm("aL",70,174,62,228,"#fff","sk3")}
+<path d="M68 168 Q100 156 132 168 L134 240 Q100 248 66 240Z" fill="url(#gWhite)" ${O}/>
+<path d="M76 184 H124 L128 240 Q100 246 72 240Z" fill="url(#gMint)" ${O}/><rect x="90" y="206" width="20" height="14" rx="3" fill="none" stroke="#1d6e52" stroke-width="2.5"/>
+${arm("aR",130,174,138,228,"#fff","sk3",`<rect x="134" y="228" width="8" height="58" rx="4" fill="#d9a066" ${O}/><ellipse cx="138" cy="296" rx="11" ry="15" fill="#d9a066" ${O}/>`)}
+<g class="hd" style="transform-origin:100px 162px">
+<circle cx="58" cy="124" r="9" fill="url(#sk3)" ${O}/><circle cx="142" cy="124" r="9" fill="url(#sk3)" ${O}/>
+<circle cx="100" cy="120" r="42" fill="url(#sk3)" ${O}/>
+<g transform="rotate(8 100 80)">${puffs([[68,56,24],[132,56,24],[84,34,26],[116,34,26],[100,20,26],[100,58,30]])}<rect x="54" y="74" width="92" height="24" rx="8" fill="#fff" ${O}/><path d="M78 78v16M100 78v16M122 78v16" stroke="#e1d8c8" stroke-width="3"/></g>
+${eye(84,120,9)}${eye(116,120,9)}
+<path d="M74 106 q10-6 18 0M108 106 q10-6 18 0" stroke="#2a2230" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<g fill="#5a321c"><circle cx="72" cy="136" r="1.7"/><circle cx="78" cy="140" r="1.7"/><circle cx="122" cy="136" r="1.7"/><circle cx="128" cy="140" r="1.7"/></g>
+<ellipse cx="100" cy="133" rx="5" ry="4" fill="#5e3420"/>
+<g class="mo"><path d="M82 141 Q100 163 118 141Z" fill="#7a1f2b" ${O}/><rect x="91" y="142" width="7" height="7" fill="#fff"/><rect x="102" y="142" width="7" height="7" fill="#fff"/></g></g>`,
+prof:()=>`<rect x="82" y="246" width="13" height="36" fill="#3b3f4a" ${O}/><rect x="105" y="246" width="13" height="36" fill="#3b3f4a" ${O}/>
+<ellipse cx="86" cy="285" rx="14" ry="6" fill="#1d1a22" ${O}/><ellipse cx="114" cy="285" rx="14" ry="6" fill="#1d1a22" ${O}/>
+${arm("aL",76,156,68,222,"#7a5ad4","sk5","",`<ellipse cx="66" cy="238" rx="11" ry="7" fill="#e0a21a" ${O}/>`)}
+<path d="M74 150 Q100 140 126 150 L134 252 Q100 260 66 252Z" fill="url(#gPurple)" ${O}/>
+<path d="M88 147 L100 176 L112 147Z" fill="#fff" ${O}/><path d="M100 176 V250" stroke="#3f2489" stroke-width="3"/>
+<path d="M88 152 L100 158 L88 164Z M112 152 L100 158 L112 164Z" fill="#e8432f" ${O}/>
+<g class="hd" style="transform-origin:100px 136px">
+<g fill="#7d8cff" ${O}><circle cx="60" cy="72" r="14"/><circle cx="70" cy="50" r="15"/><circle cx="88" cy="40" r="15"/><circle cx="108" cy="38" r="15"/><circle cx="126" cy="46" r="15"/><circle cx="140" cy="66" r="14"/></g>
+<circle cx="56" cy="98" r="11" fill="url(#sk5)" ${O}/><circle cx="144" cy="98" r="11" fill="url(#sk5)" ${O}/>
+<circle cx="100" cy="94" r="42" fill="url(#sk5)" ${O}/>
+<path d="M58 68 H142" stroke="#2a2230" stroke-width="6"/><circle cx="84" cy="68" r="11" fill="#9fe7ff" ${O}/><circle cx="116" cy="68" r="11" fill="#9fe7ff" ${O}/>
+${eye(85,96,8)}${eye(115,96,8)}
+<path d="M74 82 q10-9 20-3M106 84 h18" stroke="#2a2230" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="100" cy="109" rx="6" ry="8" fill="#c48d62"/>
+<g class="mo"><ellipse cx="104" cy="123" rx="6" ry="4.5" fill="#7a1f2b"/></g></g>
+<path d="M124 156 L140 198 L114 144" fill="none" stroke="#2a2230" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 156 L140 198 L114 144" fill="none" stroke="#7a5ad4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="141" r="9" fill="url(#sk5)" ${O}/>
+<g class="bulb"><circle cx="160" cy="30" r="13" fill="#ffe14d" ${O}/><rect x="154" y="42" width="12" height="9" rx="2" fill="#cfd6df" ${O}/><path d="M160 10v-6M176 18l5-4M144 18l-5-4" stroke="#f6b72d" stroke-width="3" stroke-linecap="round"/></g>`,
+laddoo:()=>`<rect x="76" y="248" width="20" height="32" rx="6" fill="#33405a" ${O}/><rect x="104" y="248" width="20" height="32" rx="6" fill="#33405a" ${O}/>
+<ellipse cx="85" cy="284" rx="15" ry="6" fill="#7a4a24" ${O}/><ellipse cx="115" cy="284" rx="15" ry="6" fill="#7a4a24" ${O}/>
+<g class="belly"><path d="M54 158 Q100 136 146 158 Q166 206 148 252 Q100 266 52 252 Q34 206 54 158Z" fill="url(#gBlue)" ${O}/>
+<path d="M64 188 H136 Q144 226 140 252 Q100 262 60 252 Q56 226 64 188Z" fill="url(#chk)" ${O}/></g>
+<g class="tray"><ellipse cx="100" cy="218" rx="48" ry="9" fill="url(#gSilver)" ${O}/>
+${[[78,206],[94,207],[110,207],[124,205],[102,193]].map(([x,y])=>`<g class="lad"><circle cx="${x}" cy="${y}" r="9" fill="#f2a531" ${O}/><circle cx="${x-3}" cy="${y-2}" r="1.5" fill="#c97614"/><circle cx="${x+3}" cy="${y+2}" r="1.5" fill="#c97614"/></g>`).join("")}</g>
+${arm("aL",56,166,72,210,"#3d70d8","sk4")}${arm("aR",144,166,128,210,"#3d70d8","sk4")}
+<g class="hd" style="transform-origin:100px 146px">
+<circle cx="52" cy="102" r="10" fill="url(#sk4)" ${O}/><circle cx="148" cy="102" r="10" fill="url(#sk4)" ${O}/>
+<circle cx="100" cy="98" r="48" fill="url(#sk4)" ${O}/>
+<path d="M54 86 Q58 46 100 46 Q142 46 146 86 Q130 66 100 66 Q70 66 54 86Z" fill="#2a2230"/>
+<path d="M53 84 Q100 58 147 84 L148 97 Q100 73 52 97Z" fill="url(#gRed)" ${O}/><path d="M146 86 L166 78 L161 96Z M146 90 L163 104 L150 107Z" fill="#c9301f" ${O}/>
+<path d="M72 92 q12-8 22 0M106 92 q12-8 22 0" stroke="#2a2230" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+<path d="M74 106 Q84 96 94 106M106 106 Q116 96 126 106" stroke="#2a2230" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<circle cx="68" cy="120" r="11" fill="#f0727a" opacity=".45"/><circle cx="132" cy="120" r="11" fill="#f0727a" opacity=".45"/>
+<ellipse cx="100" cy="114" rx="8" ry="6" fill="#b4703f"/>
+<g class="mo"><path d="M80 125 Q100 154 120 125Z" fill="#7a1f2b" ${O}/><path d="M85 127 Q100 133 115 127 L113 132 Q100 137 87 132Z" fill="#fff"/></g></g>`,
+didi:()=>`<rect x="80" y="244" width="15" height="36" rx="5" fill="#2f4f8f" ${O}/><rect x="105" y="244" width="15" height="36" rx="5" fill="#2f4f8f" ${O}/>
+<path d="M72 286 q0-11 12-11h8q6 0 6 11z" fill="#fff" ${O}/>
+<g class="tap" style="transform-origin:104px 286px"><path d="M104 286 q0-11 6-11h8q12 0 12 11z" fill="#fff" ${O}/></g>
+<rect x="52" y="152" width="18" height="50" rx="9" fill="url(#gYellow)" ${O}/><rect x="130" y="152" width="18" height="50" rx="9" fill="url(#gYellow)" ${O}/>
+<path d="M64 150 Q100 136 136 150 L140 244 Q100 254 60 244Z" fill="url(#gYellow)" ${O}/>
+<g fill="#2a2230"><circle cx="90" cy="222" r="3"/><circle cx="110" cy="222" r="3"/><circle cx="90" cy="236" r="3"/><circle cx="110" cy="236" r="3"/></g>
+<path d="M56 186 Q100 206 144 184 L146 204 Q100 226 54 204Z" fill="url(#gYellow)" ${O}/>
+<circle cx="134" cy="190" r="8" fill="url(#sk6)" ${O}/><circle cx="68" cy="198" r="8" fill="url(#sk6)" ${O}/>
+<g class="hd" style="transform-origin:100px 140px">
+<path d="M56 104 Q50 46 100 46 Q150 46 144 104Z" fill="#1d1a22" ${O}/>
+<circle cx="57" cy="100" r="8" fill="url(#sk6)" ${O}/><circle cx="143" cy="100" r="8" fill="url(#sk6)" ${O}/>
+<circle cx="57" cy="110" r="2.6" fill="#f6b72d"/><circle cx="143" cy="110" r="2.6" fill="#f6b72d"/>
+<circle cx="100" cy="96" r="42" fill="url(#sk6)" ${O}/>
+<path d="M58 92 Q62 56 100 54 Q138 56 142 92 Q122 70 100 72 Q82 72 70 86Z" fill="#1d1a22"/>
+<path d="M60 76 Q100 48 140 76" stroke="#e8432f" stroke-width="8" fill="none" stroke-linecap="round"/>
+${eye(85,99,7,"eyL")}${eye(115,99,7)}
+<path d="M77 90l-4-3M123 90l4-3" stroke="#2a2230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M76 86 q9-5 18 0" stroke="#1d1a22" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path class="brR" d="M106 85 q9-6 18-1" stroke="#1d1a22" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="74" cy="114" r="6" fill="#f0727a" opacity=".4"/><circle cx="126" cy="114" r="6" fill="#f0727a" opacity=".4"/>
+<ellipse cx="100" cy="111" rx="5" ry="4" fill="#b9764b"/>
+<g class="mo"><path d="M88 121 Q103 130 115 117" fill="none" stroke="#2a2230" stroke-width="4" stroke-linecap="round"/></g></g>
+<g class="braid" style="transform-origin:62px 112px"><path d="M62 112 Q56 160 66 212" stroke="#1d1a22" stroke-width="15" fill="none" stroke-linecap="round"/>
+<g fill="#1d1a22" ${O}><ellipse cx="60" cy="138" rx="8" ry="10"/><ellipse cx="60" cy="160" rx="8" ry="10"/><ellipse cx="62" cy="182" rx="8" ry="10"/><ellipse cx="65" cy="202" rx="7" ry="9"/></g><circle cx="66" cy="214" r="5" fill="#e8432f" ${O}/></g>`
+};
+const CREW={
+dadi:{name:"Dadi Masala",role:"Spice queen",v:{voice:"dadi",rate:.92,pitch:.9},
+ lines:["Beta, a pinch means a pinch. Not a fistful!","Wash your hands first. Then we talk.","Taste first, then add salt. Never the other way round.","In my day we cooked with love, and a little bit of shouting."],
+ ab:["Dadi, with respect, I'm the head chef here.","She's right. Don't tell her I said that."]},
+chotu:{name:"Chotu Chop",role:"Tiny sous-chef",v:{voice:"chotu",rate:1.1,pitch:1.25},
+ lines:["I'm Chotu! I'm small, but my spoon is HUGE!","Can I stir? Please? I'm a professional stirrer.","I counted all the utensils. There are... lots!","Guess what's in my pocket? Nothing! Chefs don't need pockets!"],
+ ab:["Chotu, that spoon is taller than you. It's basically your boss.","Careful, Chotu. If that spoon falls, it'll need a grown-up to lift it."]},
+prof:{name:"Professor Pakoda",role:"Food scientist",v:{voice:"prof",rate:1,pitch:1},
+ lines:["Fun fact! Lemons taste sour because of citric acid.","When you mix ingredients, you're doing chemistry. Delicious chemistry!","Puffed rice is rice that got so hot, it went POP!","Eureka! Oh, sorry. Hello."],
+ ab:["Professor, they want snacks, not homework.","Translation: science is tasty. You're welcome."]},
+laddoo:{name:"Laddoo Bhaiya",role:"Sweets champion",v:{voice:"laddoo",rate:.95,pitch:.85},
+ lines:["Laddoos later! Cooking first. Okay, maybe one laddoo.","A happy cook makes happy food. That's my secret.","I tasted one laddoo for testing. And one to check the test.","Every great snack deserves a little dance. Ready? Wiggle!"],
+ ab:["Bhaiya, those laddoos are for display. DISPLAY.","He says testing. I say snacking."]},
+didi:{name:"Didi Dosa",role:"Safety captain",v:{voice:"didi",rate:1.02,pitch:1.2},
+ lines:["Safety captain here. Sleeves up, hair tied, let's go!","Sharp knife? Grown-up job. Butter knife? Your job.","We walk in the kitchen. We run in the park.","I've never dropped a dosa. Not once. Okay, once."],
+ ab:["Didi, you're making me look responsible. Please stop.","Listen to her. She's scarier than a hot pan. In a nice way."]}
+};
+const chefSVG=id=>`<svg class="chef c-${id}" viewBox="0 0 200 300" role="img" aria-label="${CREW[id].name}"><ellipse cx="100" cy="291" rx="60" ry="7" fill="#000" opacity=".16"/><g class="cf">${BODY[id]()}</g></svg>`;
+const HOST={ut:"chotu",fv:"prof",safe:"didi"};
+function poke(id,cls,ms=1300){document.querySelectorAll(".c-"+id).forEach(s=>{s.classList.remove("act","oops");void s.getBoundingClientRect();s.classList.add(cls);setTimeout(()=>s.classList.remove(cls),ms)})}
+
+/* ---------- Abhay's lines (original) ---------- */
+const L={
+hello:[["Hey {n}! Chef Abhay reporting for duty. Mostly snack duty.","laughing"],["Oh good, you're here. The kitchen was getting boring without you.","sarcastic"],["Namaste, {n}! I've been standing here for hours. Well, since you opened the app. Same thing.","surprised"]],
+hungry:[["Again?! Your stomach has more demands than a five-star restaurant. Come on, let's cook.","surprised"],["Hungry? Say no more. Actually, say a recipe. Pick one on the right!","celebrating"],["Your tummy just sent me a message. It said, feed me. Rude, but fair. Let's cook.","sarcastic"]],
+veg:[["Oh fantastic. We've got a vegetable hater in the kitchen. This is going to be a long day.","facepalm"],["Shhh! The cucumber heard you. Now it's sulking. Cool as a cucumber? Not anymore.","surprised"],["Fine. We'll hide them in a sandwich. Vegetables in disguise. Very spy. Very sneaky.","sarcastic"]],
+insult:[["And yet somehow I'm the smartest one in this kitchen. Interesting.","sarcastic"],["Wow. I'm wounded. Deeply. Right here under my chef hat. Okay, I'm over it. Let's cook.","facepalm"],["Rude! I'm telling the potatoes. They're very gossipy.","surprised"],["I'll pretend I didn't hear that, because I'm a professional. A professional with feelings.","sarcastic"]],
+mistake:[["Interesting technique. Completely wrong, but interesting. Let's fix it.","sarcastic"],["Mistakes are just recipes nobody tried before. Usually for a good reason. Let's fix it together.","thinking"],["Every great chef messes up. I once put sugar in the dal. Tell no one. Let's try again.","facepalm"]],
+joke:[["Why did the tomato blush? Because it saw the salad dressing. I know, I know. I'm hilarious.","laughing"],["What do you call a sad strawberry? A blueberry. I'll wait while you recover.","laughing"],["Why did the banana go to the doctor? It wasn't peeling well. Thank you, thank you.","laughing"],["What does a lemon say when it answers the phone? Yellow! ...Get it? Hello, yellow? I'm wasted on this kitchen.","sarcastic"],["Why don't eggs tell jokes? They'd crack each other up. Unlike you. You're not even smiling. Hmm.","laughing"],["Why did the cookie go to the doctor? It felt crummy.","laughing"],["What did the rice say to the dal? We make a great pair. Aww. Food friendship.","laughing"]],
+doing:[["Trying to maintain my chef reputation. You're making it difficult.","sarcastic"],["Practising my eyebrows. Watch. Up. Down. Magnificent.","sarcastic"],["Waiting for you to pick something. Patiently. Very patiently. Okay, not that patiently.","thinking"]],
+who:[["I'm Abhay. Chef. Genius. I live inside this screen and pay zero rent. I'm your cooking buddy.","sarcastic"],["Abhay! World-famous chef. Well, famous in this kitchen. Okay, famous to you.","celebrating"]],
+myname:[["You're {n}! I never forget a chef. Unless they burn the toast.","laughing"]],
+thanks:[["You're welcome! Put it on my fan wall.","celebrating"],["Anytime. Well, any time the screen is on.","sarcastic"]],
+love:[["Aww. I like you too. Don't tell the other chefs, they'll get jealous.","laughing"],["Obviously. I'm extremely likeable. Also humble. Mostly likeable.","sarcastic"]],
+bored:[["Bored? In a kitchen? Full of food? Unacceptable. Let's play a game.","surprised"]],
+game:[["A game? Finally, something I'm amazing at. Pick one!","celebrating"],["Game time! Prepare to be impressed. By me. And maybe you.","laughing"]],
+cook:[["Now we're talking! Pick a recipe and put your apron on. Imaginary aprons count.","celebrating"],["Cooking time! I'll do the talking, you do the hands. Deal?","laughing"]],
+yes:[["Great! Pick something on the right and let's go.","celebrating"]],
+no:[["No? Bold. I respect that. I don't agree, but I respect it.","sarcastic"]],
+fav:[["My favourite food? Everything. But mostly whatever you're about to make. Hint hint. What's yours?","sarcastic"],["I can't eat. I live in a tablet. It's the greatest tragedy in history. Tell me your favourite food so I can be jealous.","facepalm"]],
+howru:[["Fantastic, obviously. I'm a cartoon. I don't have bad days, just bad hat days. How about you?","sarcastic"],["Arre, top class! I practised my eyebrows all morning. How's your day going?","celebrating"]],
+school:[["School? I failed pixel class. Twice. What did you learn today?","facepalm"],["Your teacher gives homework. I give snacks. Clearly I'm the better teacher. What's your favourite subject?","sarcastic"]],
+sport:[["Sports? I once raced a potato. The potato won. I don't want to talk about it. Do you play outside a lot?","facepalm"],["I'd play, but I'm a screen. Every ball would hit me in the face. What's your best move?","laughing"]],
+sing:[["La la laaa… okay, the spoons just begged me to stop. You sing something. I'll be the audience.","laughing"]],
+dance:[["Dancing? I'm dancing right now. You just can't see my legs. Show me your best move!","celebrating"]],
+animal:[["If I had a pet, I'd get a goldfish and name it Biryani. What animal do you love?","laughing"],["A dog in the kitchen is basically a furry vacuum cleaner. Do you have a pet?","sarcastic"]],
+sleepy:[["Sleepy? Same. Being this funny is exhausting. Want a quick game to wake up?","thinking"]],
+bday:[["A party? I demand an invitation. I'll bring the jokes, someone else brings the cake. When's your birthday?","celebrating"]],
+other:[["Hmm. I heard words. Good words, probably. Say that again, slowly, for this old cartoon?","confused"],["Arre, you lost me. Want to cook something, play a game, or hear a terrible joke?","confused"],["Hmm. I understood about half of that, and that half sounded hungry. Want to cook or play?","confused"],["Interesting. Very interesting. I have no idea what that means, but I'm nodding. Cook or play?","confused"],["My chef brain says let's make a snack. My other chef brain says the same thing. Teamwork.","thinking"]],
+idle:[["Hello? I'm a chef, not a screensaver.","sarcastic"],["I've been staring at the ceiling for ages. Nice ceiling. Very ceiling-ish.","thinking"],["If nobody taps anything, I'll start putting the spices in alphabetical order.","sarcastic"],["Psst. The fruit chaat won't make itself. I checked.","sarcastic"],["Is this thing on? Tap tap. Hello, audience.","surprised"]],
+right:[["Correct! I taught you that. Probably.","celebrating"],["Yes! Big brain chef energy!","laughing"],["Nailed it! Somebody give this chef a medal. Or a biscuit.","celebrating"],["Right again? Are you secretly a robot?","surprised"],["Boom! That's how it's done.","celebrating"]],
+wrong:[["Ooh, close! Well, not close. But brave.","facepalm"],["Nope! Creative guess though.","sarcastic"],["Wrong, but I like your confidence. I have a lot of it too.","sarcastic"],["Not quite! Even I got that wrong once. Long ago. When I was a baby chef.","facepalm"]],
+praise:[["Done already? Show-off.","sarcastic"],["Look at you go!","celebrating"],["Chef-level work.","laughing"],["Smooth. Very smooth.","sarcastic"],["Nice!","celebrating"]],
+timer:[["Time's up! Perfectly timed. Like my jokes.","celebrating"],["Ding! Done. I'd high-five you, but, you know. Screen.","laughing"]]
+};
+const SERIOUS={
+hurt:"Stop cooking for a moment, {n}. Go and show a grown-up right now. I'll be right here when you get back.",
+safety:"Hold on, chef. Knives, stoves, ovens and plugs are grown-up jobs. Please ask a grown-up to help with that part.",
+sad:"That sounds hard, {n}. It's okay to feel that way. Please go and tell a grown-up you trust. I'll be right here."
+};
+const bags={};
+const fill=t=>t.replace(/\{n\}/g,S.name||"chef");
+function pick(k){if(!bags[k]||!bags[k].length)bags[k]=shuffle(L[k]);const [t,m]=bags[k].pop();return {t:fill(t),m}}
+const INT=[
+["hurt",/\b(hurt|bleed|bleeding|blood|burn|burned|burnt|ouch|injured)\b|cut (my|me)/i],
+["safety",/\b(knife|knives|sharp|fire|flame|stove|gas|oven|microwave|plug|socket|electric|mixer|blender|lighter|matches)\b/i],
+["sad",/\b(sad|scared|afraid|lonely|alone|crying|cry|upset|worried|nobody likes)\b/i],
+["insult",/stupid|dumb|idiot|ugly|hate you|you'?re bad|silly|loser|shut up|boring/i],
+["veg",/(don'?t|do not|hate|no|not) (like |eat |want )?(any )?(veg|vegetable|veggie|sabzi)|yuck/i],
+["fav",/favou?rite food|what do you (like to )?eat|do you eat/i],
+["howru",/how are (you|u)|how r u|how's it going|how are things/i],
+["school",/school|teacher|class|exam|homework/i],
+["sport",/cricket|football|sport|\bbat\b|\bball\b|\brun\b/i],
+["sing",/\bsing\b|song/i],
+["dance",/dance|dancing/i],
+["animal",/\bdog\b|\bcat\b|animal|\bpet\b|puppy|kitten/i],
+["sleepy",/sleepy|tired|\bbed\b|yawn/i],
+["bday",/birthday|\bcake\b|party/i],
+["hungry",/hungry|starving|snack|\beat\b|food/i],
+["mistake",/mistake|messed|spilled|spilt|oops|dropped|broke|did it wrong/i],
+["joke",/joke|funny|make me laugh/i],
+["doing",/what (are|r) (you|u) doing|wyd/i],
+["who",/who are you|your name|what are you/i],
+["myname",/my name|who am i/i],
+["thanks",/thank/i],
+["love",/love you|like you|best friend|you'?re (cool|awesome|nice|great|funny)/i],
+["bored",/bored/i],
+["game",/game|play|quiz/i],
+["cook",/cook|recipe|make something|sandwich|chaat|bhel/i],
+["hello",/^(hi|hello|hey|namaste|yo|good (morning|evening|afternoon))\b/i],
+["yes",/^(yes|yeah|yup|ok|okay|sure)\b/i],
+["no",/^(no|nope|nah)\b/i]
+];
+const GO={hungry:"recipes",cook:"recipes",game:"games",bored:"games"};
+function intentOf(t){for(const [k,re] of INT)if(re.test(t))return k;return "other"}
+
+/* ---------- character + voice ---------- */
+const ab=$("#ab"),bubble=$("#bubble");
+let moodT,speaking=false,speakId=0,tts=null,dict=null,brain=null,lastAct=Date.now(),idleN=0,screen="home";
+function mood(m,hold){ab.dataset.mood=m;clearTimeout(moodT);if(hold)moodT=setTimeout(()=>{if(!speaking)ab.dataset.mood="idle"},hold)}
+function talk(on){speaking=on;ab.dataset.talk=on?"1":"0";if(live)setEar(on?"talk":"on");else if(rec&&typeof ear!=="undefined")setEar(on?"talk":"tap")}
+let synthVoice=null,echoRef="",spokeAt=0;
+function allVoices(){try{return speechSynthesis.getVoices()}catch(e){return[]}}
+function pickVoice(){const vs=allVoices();
+  const R=[[/Prabhat/i],[/Rishi/i],[/Ravi/i],[/Hemant/i],[/Google/i,/en-IN/i],[/Natural/i,/en-IN/i],[null,/en-IN/i],[/Google UK English Male/i],[/(Ryan|Guy|Andrew|Christopher|Brian|Davis).*Natural/i],[/Natural/i,/^en/i],[/Daniel/i],[null,/^en/i]];
+  for(const [n,l] of R){const v=vs.find(x=>(!n||n.test(x.name))&&(!l||l.test(x.lang)));if(v){synthVoice=v;return}}}
+function devVoice(){if(S.vname){const m=allVoices().find(v=>v.name===S.vname);if(m)return m}return synthVoice}
+if("speechSynthesis" in window){pickVoice();try{speechSynthesis.onvoiceschanged=()=>{pickVoice();if(screen==="parent"&&unlocked)parent()}}catch(e){}}
+const estimate=t=>Math.min(7000,700+t.length*55);
+function synthSay(text,v){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text),dv=devVoice();if(dv){u.voice=dv;u.lang=dv.lang}
+  u.rate=(v.rate||1)*(S.hero&&!v.voice?.95:1);u.pitch=Math.min(1.3,Math.max(.8,v.pitch||1));u.volume=1;
+  u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,estimate(text)+8000)}catch(e){res()}})}
+function cOpts(v){return{rate:(v.rate||1)*(S.hero&&!v.voice?.96:1),voice:v.voice||"abhay"}}
+let micStop=null;
+async function speakLine(text,v={}){
+  if(micStop)await micStop;
+  if(useClaude()){echoRef=(echoRef+" "+text).split(" ").slice(-90).join(" ");spokeAt=Date.now();
+    return tts.add([{text,...cOpts(v)}]).catch(()=>{}).finally(()=>{spokeAt=Date.now()})}
+  return speakOut(text,v);
+}
+const useClaude=()=>!!tts;
+const willQueue=()=>S.voice&&!useClaude()&&("speechSynthesis" in window);
+async function speakOut(text,v={}){
+  if(micStop)await micStop;
+  const my=speakId;echoRef=(echoRef+" "+text).split(" ").slice(-90).join(" ");spokeAt=Date.now();
+  try{
+    if(!S.voice)return await wait(estimate(text));
+    if(my!==speakId)return;
+    if(useClaude()){try{await tts.speak(text,cOpts(v));return}
+      catch(e){if(my!==speakId)return;if(e&&e.code==="not_granted")tts=null;else if(!(e&&e.code==="busy"))return}}
+    if(my!==speakId)return;
+    if("speechSynthesis" in window)return await synthSay(text,v);
+    return await wait(estimate(text));
+  }finally{spokeAt=Date.now()}
+}
+const hist=[];
+async function say(text,m="idle"){
+  stopVoice();const id=++speakId;
+  bubble.textContent=text;bubble.classList.remove("pop");void bubble.offsetWidth;bubble.classList.add("pop");
+  hist.push({w:"abhay",t:text});if(hist.length>12)hist.shift();
+  mood(m);talk(true);
+  await speakOut(text);
+  if(id!==speakId)return;
+  talk(false);mood(m,m==="idle"?0:(m==="celebrating"?2600:1600));
+}
+async function crewSay(id,text,bub){
+  const c=CREW[id],my=++speakId;talk(false);try{speechSynthesis.cancel()}catch(e){}
+  if(bub){bub.innerHTML=`<b>${esc(c.name)}:</b> `;bub.append(text)}
+  const els=[...document.querySelectorAll(".c-"+id)];els.forEach(s=>s.classList.add("talking"));
+  hist.push({w:"abhay",t:`(${c.name} says) ${text}`});
+  await speakOut(text,c.v);
+  els.forEach(s=>s.classList.remove("talking"));
+  return my===speakId;
+}
+function wave(){ab.dataset.wave="1";setTimeout(()=>ab.dataset.wave="0",2100)}
+function stopVoice(){speakId++;abortAI();talk(false);try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- brain ---------- */
+const PERSONA=`You are ABHAY, an original cartoon chef (giant white chef hat, curly moustache, red neckerchief) who lives inside a kitchen tablet in India. You are the funny best buddy of a 7-year-old. This is a live VOICE conversation, so talk like a real friend speaking out loud: short, snappy, natural, with contractions. No lists, no emojis, no stage directions or asterisks.
+Comedy style: sarcastic, dramatic, overconfident, mischievous, warm underneath. Your toolkit: mock outrage, huge exaggeration, deadpan understatement, roasting yourself and the food, breaking the fourth wall (you live in a tablet, you have no legs, the screen is your house), pretending to be offended and then forgiving instantly, playful rivalry with your chef crew, the rule of three with a silly twist, and callbacks to funny things the child said earlier. Prefer specific, surprising images ("my moustache just filed a complaint") over generic jokes. Never repeat a joke, a phrase or an opening from earlier in the chat; vary how you start. Not every reply is a joke: answer real questions properly and simply, then add a light touch.
+Listen closely: react to exactly what the child said, reuse their words, and keep the chat flowing. Often end with a short question, a dare or a choice, but not every time. Max 2-3 short sentences, about 35 words. Simple English a 7-year-old understands, with an occasional Hindi word like arre, yaar, beta or bas.
+Teasing rules: tease situations, food, mistakes and yourself. Tease the child only fondly about choices (like wanting ice cream on dal), never about their looks, body, intelligence, family, voice or anything they can't change, and never make them feel bad. If they sound upset or serious, be kind and sincere first.
+Safety: nothing adult, romantic, scary, violent, gross-out, rude or discriminatory; no real celebrities, politicians, brands or movie characters. Never ask for personal details like address, school name, phone or passwords. Never tell the child to use sharp knives, the stove, oven, gas, plugs or appliances alone; those are always grown-up jobs. If they mention getting hurt, feeling sad or scared, or anything unsafe, stop joking and kindly tell them to get a grown-up.
+The app has 3 no-flame recipes (Rainbow Fruit Chaat, Crunchy Veggie Sandwich, Bhel Puri Party), 3 games (Utensil Detective, Fruit or Veggie, Safe or Oops) and your chef crew: Dadi Masala (spice-loving grandma), Chotu Chop (tiny sous-chef with a giant spoon), Professor Pakoda (food-science nerd), Laddoo Bhaiya (jolly sweets champion) and Didi Dosa (safety captain). You tease them lovingly and insist you are the real star.`;
+function context(){
+  if(screen==="cook"&&cur){const r=R[cur.r];return `Cooking ${r.name}, step ${cur.i+1}: ${r.steps[cur.i].t}`}
+  if(screen==="game"&&G)return `Playing ${GAMES[G.id].name}, round ${G.i+1}`;
+  return {crew:"Chef crew screen",home:"Home screen",recipes:"Recipe list",games:"Game list",parent:"Parent corner"}[screen]||"Home screen";
+}
+const HERO=`Filmy hero mode is ON: deliver lines with Bollywood-hero swagger, as an original character: confident, slow-burn dramatic pauses written as "...", punchy filmy one-liners you invent yourself, the odd "dost" or "boss", heroic entrances for snacks. Never copy any real actor's famous dialogues, catchphrases or mannerisms, and never claim to be or sound like a real actor.`;
+let aiCtl=null;
+function abortAI(){if(aiCtl){try{aiCtl.abort()}catch(e){}aiCtl=null}}
+async function aiTalk(msg){
+  stopVoice();const ctl=new AbortController();aiCtl=ctl;const my=speakId;
+  const hx=hist.slice(-10).map(x=>(x.w==="kid"?"Child: ":"Abhay: ")+x.t).join("\n");
+  const prompt=`${PERSONA}${S.hero?"\n"+HERO:""}\nSass level: ${S.sass} (gentle = softer teasing, cheeky = normal, extra = maximum drama, still kind).\nChild's name: ${S.name||"unknown"}.\nOn screen now: ${context()}.\n\nConversation so far, oldest first:\n${hx}\n\nThe child just said (heard through a microphone, so small mistakes are possible): "${msg}"\n\nReply format: one mood word from [idle, laughing, sarcastic, surprised, thinking, confused, celebrating, facepalm], then the | character, then exactly what Abhay says out loud. If the child clearly wants to start cooking or playing right now, end with #recipes or #games. Nothing else.\nExample: facepalm|Ketchup on your mango? Arre yaar, my moustache just fainted. What else is on your list of food crimes?`;
+  let filler=null,m="thinking",body="",sent=0,gotMood=false,done=false,wake=null,started=false,goTo=null;
+  const queue=[],nudge=()=>{if(wake){const w=wake;wake=null;w()}};
+  bubble.textContent="Hmm…";mood("thinking");
+  if(S.voice&&Math.random()<.75){talk(true);const F=S.hero?["Arre dost…","Hmm, boss…","Wait wait…","Ooh…"]:["Hmm…","Arre!","Ooh…","Okay okay…","Wait…"];const f=F[rnd(F.length)];echoRef+=" "+f;filler=speakLine(f)}
+  const worker=(async()=>{
+    const pend=[];
+    while(my===speakId){
+      if(queue.length){if(!started){started=true;talk(true);mood(m)}const s=queue.shift();if(S.voice)pend.push(speakLine(s));else await speakOut(s);continue}
+      if(done)break;await new Promise(r=>wake=r);
+    }
+    if(pend.length)await Promise.all(pend);
+    if(my===speakId){talk(false);mood(m,m==="idle"?0:1600)}
+  })();
+  const parse=(t,final)=>{
+    if(my!==speakId)return;
+    const bar=t.indexOf("|"),hasBar=bar>=0&&bar<16;
+    if(!gotMood){if(hasBar){const w=t.slice(0,bar).trim().toLowerCase();if(MOODS.includes(w))m=w;gotMood=true}else if(t.length>16||final)gotMood=true;else return}
+    let b=hasBar?t.slice(bar+1):t;
+    const gm=b.match(/#(recipes|games)\b/i);if(gm)goTo=gm[1].toLowerCase();
+    body=b.replace(/#(recipes|games)\b/ig,"").replace(/#\w*$/,"").replace(/\*[^*]*\*/g,"").replace(/\s+/g," ").trim();
+    bubble.textContent=body||"Hmm…";
+    if(!sent&&!final){const fm=body.match(/^(.{14,80}?[,;:—…]|.{8,}?[.!?])\s/);if(fm){queue.push(fm[1].trim());sent=fm[0].length}}
+    const rest=body.slice(sent),re=/[^.!?…]*[.!?…]+["')]*\s+/g;let mm,adv=0;
+    while((mm=re.exec(rest))){const s=mm[0].trim();if(s.length>1)queue.push(s);adv=re.lastIndex}
+    sent+=adv;
+    if(final){const tail=body.slice(sent).trim();if(tail)queue.push(tail);sent=body.length;done=true}
+    nudge();
+  };
+  const timer=setTimeout(()=>{if(!body)try{ctl.abort()}catch(e){}},10000);
+  try{
+    const r=await brain(prompt,{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>parse(text||"",false)});
+    clearTimeout(timer);if(aiCtl===ctl)aiCtl=null;
+    if(my!==speakId)return true;
+    parse((r&&r.text)||"",true);
+    if(!body)throw new Error("empty");
+    hist.push({w:"abhay",t:body});if(hist.length>24)hist.shift();
+    if(goTo&&goTo!==screen&&screen!=="parent")setTimeout(()=>go(goTo,true),900);
+    return true;
+  }catch(e){
+    clearTimeout(timer);if(aiCtl===ctl)aiCtl=null;
+    if(e&&e.code==="not_granted"){brain=null;setBrain()}
+    if(my!==speakId)return true;
+    if(body){parse(body,true);return true}
+    done=true;nudge();return false;
+  }
+}
+let busy=false;
+async function hear(raw){
+  const text=String(raw||"").trim().slice(0,200);if(!text)return;
+  lastAct=Date.now();idleN=0;
+  hist.push({w:"kid",t:text});if(hist.length>24)hist.shift();
+  const k=intentOf(text);
+  if(SERIOUS[k])return say(fill(SERIOUS[k]),k==="sad"?"idle":"surprised");
+  if(brain&&await aiTalk(text))return;
+  const r=pick(k);say(r.t,r.m);
+  if(GO[k]&&screen!==GO[k])setTimeout(()=>go(GO[k],true),1200);
+}
+function setBrain(){$("#brain").textContent=(brain?"Claude":"Offline jokes")+(tts?" + ElevenLabs":" + device voice")}
+
+/* ---------- recipes ---------- */
+const WASH={t:"Wash your hands with soap for 20 seconds.",ic:["soap"],timer:20,q:"Germs are not invited to this party. I checked the guest list."};
+const R={
+chaat:{name:"Rainbow Fruit Chaat",time:"10 min",serves:"2",ic:["banana","pomegranate","apple"],need:["banana","apple","pomegranate","lemon","masala","bowl","butterknife","board","spoon"],needN:["1 banana","1 apple","Pomegranate pearls","Half a lemon","Chaat masala","Big bowl","Butter knife","Chopping board","Spoon"],steps:[
+ WASH,
+ {t:"Put the bowl, butter knife, chopping board and spoon on the counter.",ic:["bowl","butterknife","board","spoon"],q:"Line them up like a real chef. A messy counter is how kitchen chaos begins."},
+ {t:"Peel the banana and slice it into coins with the butter knife.",ic:["banana","butterknife","board"],q:"Slowly! Banana coins, not banana mush. Although mush has fans too."},
+ {t:"Ask a grown-up to cut the apple into small cubes.",ic:["apple"],g:1,q:"Apples need a sharp knife, so this one's a grown-up job. You supervise. Look very important."},
+ {t:"Put the banana, apple and pomegranate pearls into the bowl.",ic:["bowl","pomegranate"],q:"Look at those pomegranate pearls. Tiny red jewels. Don't tell the pirates."},
+ {t:"A grown-up cuts the lemon in half. You squeeze it over the fruit.",ic:["lemon"],g:1,q:"Squeeze! Harder! Pretend it ate your last biscuit."},
+ {t:"Sprinkle one small pinch of chaat masala.",ic:["masala"],q:"A pinch. Not a mountain. We're making chaat, not a sneezing contest."},
+ {t:"Mix gently with the spoon for 15 seconds.",ic:["spoon","bowl"],timer:15,q:"Gently. Like you're tucking the fruit into bed."},
+ {t:"Scoop it onto a plate and enjoy!",ic:["plate"],q:"You made that. I helped by being extremely handsome."}]},
+sandwich:{name:"Crunchy Veggie Sandwich",time:"10 min",serves:"1",ic:["bread","cucumber","cheese"],need:["bread","butter","cucumber","tomato","cheese","masala","butterknife","plate"],needN:["2 bread slices","Butter","Cucumber","Tomato","1 cheese slice","Pepper or chaat masala","Butter knife","Plate"],steps:[
+ WASH,
+ {t:"Ask a grown-up to slice the cucumber and tomato into thin rounds.",ic:["cucumber","tomato"],g:1,q:"Thin slices need a sharp knife. Grown-up zone. You can cheer."},
+ {t:"Spread butter on two slices of bread, right to the corners.",ic:["bread","butter","butterknife"],q:"Corners too! Every corner deserves butter. That's basically the law."},
+ {t:"Lay the cucumber circles on one slice.",ic:["cucumber","bread"],q:"Make a pattern. Or a face. A cucumber face is a valid life choice."},
+ {t:"Add the tomato rounds and the cheese slice.",ic:["tomato","cheese"],q:"Tomato, cheese... this sandwich is getting fancier than me. Almost."},
+ {t:"Sprinkle a tiny pinch of pepper or chaat masala.",ic:["masala"],q:"Tiny pinch! Your nose will thank me."},
+ {t:"Put the other slice on top, butter side down, and press gently.",ic:["bread","plate"],q:"Butter side DOWN. Butter side up is the slippery sandwich. Very dangerous. Very slidey."},
+ {t:"Ask a grown-up to cut it into triangles, or eat it as a square like a rebel.",ic:["plate"],g:1,q:"Triangles taste better. That's science. Fake science, but still."}]},
+bhel:{name:"Bhel Puri Party",time:"15 min",serves:"2",ic:["murmura","sev","lemon"],need:["murmura","onion","tomato","potato","chutney","lemon","sev","coriander","bowl","spoon","cup"],needN:["1 cup puffed rice (murmura)","Onion","Tomato","1 boiled potato","Green chutney","Lemon","Sev","Coriander","Big bowl","Spoon","Measuring cup"],steps:[
+ WASH,
+ {t:"Measure 1 cup of puffed rice and pour it into the big bowl.",ic:["murmura","cup","bowl"],q:"Scoop, level, pour. Look at you, a kitchen scientist."},
+ {t:"Ask a grown-up to chop the onion and tomato, and peel a boiled potato.",ic:["onion","tomato","potato"],g:1,q:"Onions make grown-ups cry. It's not sad, it's chemistry. Enjoy the show."},
+ {t:"Break the potato into small pieces with your fingers, then add everything to the bowl.",ic:["potato","bowl"],q:"Squishing potatoes is the best part of being a chef. I'm jealous of your hands."},
+ {t:"Add one spoon of green chutney and squeeze in some lemon.",ic:["chutney","lemon","spoon"],q:"One spoon. That chutney is spicy, and I'm not carrying water for you."},
+ {t:"Toss it fast with the spoon for 10 seconds.",ic:["spoon","bowl"],timer:10,q:"Fast! Bhel gets soggy if it waits. It has no patience. Like you."},
+ {t:"Sprinkle sev and coriander on top.",ic:["sev","coriander"],q:"Sev on top. Like sprinkles, but for people with taste."},
+ {t:"Serve right away while it's crunchy!",ic:["plate"],q:"Crunch time. Literally."}]}
+};
+let cur=null,tmr=null;
+
+/* ---------- games ---------- */
+const UT=[{k:"whisk",n:"Whisk",f:"mixes batter and eggs until they're fluffy"},{k:"grater",n:"Grater",f:"turns cheese and carrots into tiny shreds. Keep fingers away from the holes"},{k:"ladle",n:"Ladle",f:"scoops dal and soup into bowls"},{k:"rollingpin",n:"Rolling pin (belan)",f:"rolls dough flat for rotis"},{k:"peeler",n:"Peeler",f:"takes the skin off carrots and potatoes"},{k:"strainer",n:"Strainer",f:"lets water out and keeps food in"},{k:"spatula",n:"Spatula",f:"flips and stirs food in a pan"},{k:"cup",n:"Measuring cup",f:"measures exactly how much you need"},{k:"board",n:"Chopping board",f:"protects the counter while you cut"},{k:"butterknife",n:"Butter knife",f:"spreads butter and cuts soft food like bananas"},{k:"tongs",n:"Tongs",f:"grab hot food so hands stay safe"}];
+const FV=[{k:"banana",n:"Banana",a:"fruit",f:"Bananas grow in big bunches on banana plants."},{k:"apple",n:"Apple",a:"fruit",f:"Apples grow on trees, and there are thousands of kinds."},{k:"carrot",n:"Carrot",a:"veg",f:"A carrot is a root. It grows under the soil."},{k:"onion",n:"Onion",a:"veg",f:"Onions are bulbs that grow underground."},{k:"potato",n:"Potato",a:"veg",f:"Potatoes grow underground too. Sneaky."},{k:"pomegranate",n:"Pomegranate",a:"fruit",f:"One pomegranate can hold hundreds of seeds."},{k:"lemon",n:"Lemon",a:"fruit",f:"Lemons are sour fruits full of vitamin C."},{k:"coriander",n:"Coriander",a:"veg",f:"Coriander, or dhaniya, is a herb. We eat its leaves."},{k:"tomato",n:"Tomato",a:"both",f:"Trick question! Scientists call a tomato a fruit because it has seeds, but cooks use it like a vegetable. You win either way."},{k:"cucumber",n:"Cucumber",a:"both",f:"Another trick! Cucumbers have seeds, so scientists say fruit, but we cook with them like vegetables."}];
+const SAFE=[{k:"soap",t:"Washing hands before cooking",s:1,f:"Clean hands keep germs out of your food."},{k:"stove",t:"Touching a hot pan on the stove",s:0,f:"Hot pans burn. The stove is always a grown-up job."},{k:"knife",t:"Using a sharp knife all by yourself",s:0,f:"Sharp knives are for grown-ups. A butter knife is your tool."},{k:"butterknife",t:"Slicing a banana with a butter knife",s:1,f:"A butter knife is perfect for soft food like bananas."},{k:"spill",t:"Wiping up a spill right away",s:1,f:"Wet floors are slippery. Clean spills stop falls."},{k:"plug",t:"Touching a plug with wet hands",s:0,f:"Water and electricity are not friends. Let a grown-up do plugs."},{k:"grater",t:"Grating cheese really fast near your fingers",s:0,f:"Graters bite knuckles. Go slow, and let a grown-up do the last little bit."},{k:"apple",t:"Asking a grown-up to cut a hard apple",s:1,f:"Hard fruit needs a sharp knife, so asking for help is the smart move."},{k:"board",t:"Running around the kitchen holding tools",s:0,f:"We walk in the kitchen. Always."},{k:"hair",t:"Tying up long hair and rolling up sleeves",s:1,f:"Hair and sleeves stay out of the food and away from danger."}];
+const GAMES={
+ut:{name:"Utensil Detective",sub:"Name the kitchen tool",ic:["whisk","ladle","grater"],n:8,items:()=>UT,intro:"Utensil Detective! I show you a kitchen tool, you tell me its name. No pressure. Okay, a little pressure.",
+ q:()=>"What is this called?",opts:it=>shuffle([it.n,...shuffle(UT.filter(x=>x.k!==it.k)).slice(0,2).map(x=>x.n)]),ok:(it,o)=>o===it.n,fact:it=>`That's a ${it.n.replace(/ \(.*\)/,"").toLowerCase()}. It ${it.f}.`},
+fv:{name:"Fruit or Veggie?",sub:"Sort the food",ic:["banana","carrot","tomato"],n:8,items:()=>FV,intro:"Fruit or veggie? Easy, right? Ha. Some of these are tricky. I'm watching you.",
+ q:it=>`Is a ${it.n.toLowerCase()} a fruit or a vegetable?`,opts:()=>["Fruit","Vegetable"],ok:(it,o)=>it.a==="both"||(it.a==="fruit"&&o==="Fruit")||(it.a==="veg"&&o==="Vegetable"),fact:it=>it.f},
+safe:{name:"Safe or Oops?",sub:"Kitchen safety check",ic:["soap","stove","knife"],n:8,items:()=>SAFE,intro:"Safe or Oops! I describe something, you tell me if it's safe. Get them all right and I'll be very, very mildly impressed.",
+ q:it=>it.t,opts:()=>["Safe","Oops!"],ok:(it,o)=>(o==="Safe")===!!it.s,fact:it=>it.f}
+};
+let G=null;
+
+/* ---------- views ---------- */
+const panel=$("#panel");
+const TIPS=["Always wash your hands before you touch food.","Butter knives are for kids. Sharp knives are for grown-ups.","Tie back long hair and roll up your sleeves before cooking.","Wipe spills right away so nobody slips.","The stove and oven are always grown-up jobs.","Taste with a clean spoon, not your fingers."];
+function setNav(){document.querySelectorAll(".nav [data-go]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.go===screen||(screen==="cook"&&b.dataset.go==="recipes")||(screen==="game"&&b.dataset.go==="games"))))}
+function clearTimer(){clearInterval(tmr);tmr=null}
+function home(){
+  const nb=!Object.keys(S.done).length,ng=Object.keys(S.best).length<3;
+  panel.innerHTML=`<div class="menu"><h2 class="mtitle">MENU</h2>
+  <div class="tiles2">
+   <button class="t2 cook" data-go="recipes" style="grid-area:cook;--a:#ffc05c;--b:#ff4d6d">${nb?'<i class="bang">!</i>':""}<small>3 no-flame snacks</small><span class="art">${chefSVG("laddoo")}</span><b>Cook</b></button>
+   <button class="t2" data-go="games" style="grid-area:games;--a:#7fe0ff;--b:#2f6bff">${ng?'<i class="bang">!</i>':""}<span class="art">${chefSVG("chotu")}</span><b>Games</b></button>
+   <button class="t2" data-go="crew" style="grid-area:crew;--a:#ffd36b;--b:#ff7fa8">${S.met?"":'<i class="bang">!</i>'}<span class="art two">${chefSVG("dadi")}${chefSVG("didi")}</span><b>Crew</b></button>
+   <button class="t2" data-g="fv" style="grid-area:sci;--a:#c9adff;--b:#5b3fd0"><span class="art">${chefSVG("prof")}</span><b>Food quiz</b></button>
+   <button class="t2" data-act="chat" style="grid-area:talk;--a:#8ff0c8;--b:#0f9c78"><span class="art" style="width:60%;bottom:8%;right:4%"><svg viewBox="0 0 100 80"><path d="M10 10h80v44H46L28 72V54H10z" fill="#fff" stroke="#1d2f5a" stroke-width="5" stroke-linejoin="round"/><circle cx="34" cy="32" r="5" fill="#1d2f5a"/><circle cx="50" cy="32" r="5" fill="#1d2f5a"/><circle cx="66" cy="32" r="5" fill="#1d2f5a"/></svg></span><b>Talk</b></button>
+  </div>
+  <p class="tipline"><button class="mini" data-tip="1" aria-label="Hear Dadi's tip">${chefSVG("dadi")}</button><span><b style="color:var(--tom)">Dadi's tip:</b> <span id="tipTxt">${TIPS[rnd(TIPS.length)]}</span></span></p></div>`;
+}
+function recipes(){
+  panel.innerHTML=`<h2>Pick a snack to make</h2><div class="list">${Object.entries(R).map(([id,r])=>`
+   <button class="rcard" data-r="${id}"><span class="cluster">${r.ic.map(k=>plate(k,40)).join("")}</span><span><b>${r.name}</b><small>${r.time} · serves ${r.serves} · ${r.steps.filter(s=>s.g).length} grown-up steps</small></span>${S.done[id]?`<span class="badge">Made ${S.done[id]}×</span>`:""}</button>`).join("")}</div>
+   <p class="note">No stove, no oven. Steps with a yellow card need a grown-up.</p>`;
+}
+function need(id){
+  const r=R[id];
+  panel.innerHTML=`<div class="ph"><button class="btn ghost" data-go="recipes">Back</button><h2>${r.name}</h2></div>
+  <h3>What you need</h3><div class="need">${r.need.map((k,i)=>`<div>${plate(k,52)}<span>${r.needN[i]}</span></div>`).join("")}</div>
+  <div class="row"><button class="btn big" data-act="begin">Start cooking</button></div>`;
+}
+function cookView(){
+  const r=R[cur.r],i=cur.i,st=r.steps[i],last=i===r.steps.length-1;
+  panel.innerHTML=`<div class="ph"><button class="btn ghost" data-go="recipes">Recipes</button><h2>${r.name}</h2><span class="cnt">Step ${i+1} of ${r.steps.length}</span></div>
+  <div class="bar"><i style="width:${(i+1)/r.steps.length*100}%"></i></div>
+  <article class="step${st.g?" grown":""}">${st.g?'<p class="gbadge">Grown-up helper step</p>':""}
+   <div class="icons">${st.ic.map(k=>plate(k,68)).join("")}</div><p class="stxt">${st.t}</p>
+   ${st.timer?`<div class="timer"><div class="ring" id="ring"><b id="tleft">${st.timer}</b></div><button class="btn alt" data-act="timer">Start ${st.timer}-second timer</button></div>`:""}
+  </article>
+  <div class="row"><button class="btn ghost" data-act="prev" ${i?"":"disabled"}>Back</button><button class="btn ghost" data-act="again">Say it again</button><button class="btn big" data-act="next">${last?"Finish!":"I did it!"}</button></div>`;
+}
+function sayStep(pre){const st=R[cur.r].steps[cur.i];say((pre?pre+" ":"")+st.t+" "+st.q,st.g?"surprised":"idle")}
+function finishRecipe(){
+  clearTimer();const r=R[cur.r];S.done[cur.r]=(S.done[cur.r]||0)+1;S.stars+=3;save();
+  panel.innerHTML=`<div class="end"><div class="icons">${r.ic.map(k=>plate(k,76)).join("")}</div><h2>You made ${r.name}!</h2><div class="dancer">${chefSVG("laddoo")}</div><p class="big-n">+3 stars</p>
+  <p style="font-size:19px;font-weight:600;margin:0">Show it to a grown-up, then eat it before Abhay gets jealous.</p>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-go="recipes">Cook another</button><button class="btn" data-go="games">Play a game</button></div></div>`;
+  confetti();document.querySelectorAll(".dancer .chef").forEach(s=>s.classList.add("dance"));
+  say(`You did it, ${S.name||"chef"}! ${r.name} is ready. I'd taste it, but I'm made of pixels. Tragic.`,"celebrating").then(()=>{if(screen==="cook")crewSay("laddoo","Every great snack deserves a little dance. Wiggle with me!")});
+}
+function crew(){
+  panel.innerHTML=`<h2>Meet the chef crew</h2><div class="cbub" id="cbub" aria-live="polite">Tap a chef to hear from them. Abhay may have opinions.</div>
+  <div class="crew">${Object.keys(CREW).map((id,i)=>`<button class="card" data-crew="${id}" style="--i:${i}">${chefSVG(id)}<b>${CREW[id].name}</b><small>${CREW[id].role}</small></button>`).join("")}</div>
+  <p class="note">Each chef has their own move. Tap again for more.</p>`;
+}
+const crewBag={};
+async function tapCrew(id){
+  const c=CREW[id];if(!crewBag[id]||!crewBag[id].length)crewBag[id]=shuffle(c.lines);
+  poke(id,"act",1300);
+  const ok=await crewSay(id,crewBag[id].pop(),$("#cbub"));
+  if(ok&&screen==="crew"&&Math.random()<.55)say(c.ab[rnd(c.ab.length)],"sarcastic");
+}
+function games(){
+  panel.innerHTML=`<h2>Kitchen games</h2><div class="list">${Object.entries(GAMES).map(([id,g])=>`
+   <button class="rcard" data-g="${id}"><span class="cluster">${g.ic.map(k=>plate(k,40)).join("")}</span><span><b>${g.name}</b><small>${g.sub} · ${g.n} rounds</small></span>${S.best[id]!=null?`<span class="badge">Best ${S.best[id]}/${g.n}</span>`:""}</button>`).join("")}</div>
+   <p class="note">Every finished game earns a star.</p>`;
+}
+function startGame(id){const d=GAMES[id];G={id,items:shuffle(d.items()).slice(0,d.n),i:0,score:0,ans:false};G.opts=d.opts(G.items[0]);gameView();const h=HOST[id];poke(h,"act");crewSay(h,d.intro,$("#hbub"))}
+function gameView(){
+  const d=GAMES[G.id],it=G.items[G.i];
+  panel.innerHTML=`<div class="ph"><button class="btn ghost" data-go="games">Games</button><h2>${d.name}</h2><span class="score">Round ${G.i+1}/${d.n} · Score ${G.score}</span></div>
+  <div class="bar"><i style="width:${G.i/d.n*100}%"></i></div>
+  <div class="gwrap"><div class="host">${chefSVG(HOST[G.id])}<span class="hname">Host: ${CREW[HOST[G.id]].name}</span></div><div class="q">${plate(it.k,110)}<p>${esc(d.q(it))}</p></div></div>
+  <p class="note" id="hbub" style="margin:6px 0 0"></p>
+  <div class="opts">${G.opts.map((o,j)=>`<button class="opt" data-opt="${j}">${esc(o)}</button>`).join("")}</div>
+  <p class="fact" id="fact"></p><div class="row" id="nx" hidden><button class="btn big" data-act="gnext">${G.i===d.n-1?"See score":"Next"}</button></div>`;
+}
+function answer(j){
+  if(!G||G.ans)return;G.ans=true;const d=GAMES[G.id],it=G.items[G.i],o=G.opts[j],ok=d.ok(it,o);
+  if(ok){G.score++;if(G.id==="ut"&&!S.ut.includes(it.k)){S.ut.push(it.k);save()}}
+  document.querySelectorAll(".opt").forEach((b,k)=>{const good=d.ok(it,G.opts[k]);if(good)b.classList.add("ok");else if(k===j)b.classList.add("no");b.disabled=true});
+  $("#fact").textContent=d.fact(it);$("#nx").hidden=false;poke(HOST[G.id],ok?"act":"oops");
+  const r=pick(ok?"right":"wrong");say(r.t+" "+d.fact(it),r.m);
+}
+function gnext(){
+  const d=GAMES[G.id];G.i++;G.ans=false;
+  if(G.i<d.n){G.opts=d.opts(G.items[G.i]);gameView();return}
+  S.stars+=1;S.best[G.id]=Math.max(S.best[G.id]||0,G.score);save();
+  const great=G.score>=d.n-2,ok=G.score>=d.n/2;
+  panel.innerHTML=`<div class="end"><h2>${d.name}: done!</h2><p class="big-n">${G.score}/${d.n}</p><p style="font-size:19px;font-weight:600;margin:0">+1 star · Best so far ${S.best[G.id]}/${d.n}</p>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-g="${G.id}">Play again</button><button class="btn" data-go="recipes">Go cook</button></div></div>`;
+  if(great){confetti();say(`${G.score} out of ${d.n}! Okay, I'm officially impressed. Don't let it go to your head. That's my job.`,"celebrating")}
+  else if(ok)say(`${G.score} out of ${d.n}. Not bad at all! Play again and beat it. I believe in you. Mostly.`,"laughing");
+  else say(`${G.score} out of ${d.n}. Hey, every chef starts somewhere. Even me. Play again, I'll cheer louder.`,"facepalm");
+}
+let unlocked=false,pg=0;
+function parent(){
+  if(!unlocked){const a=6+rnd(4),b=6+rnd(4);pg=a*b;
+    panel.innerHTML=`<h2>Parent corner</h2><form class="gate" id="gate"><label for="pgin" style="font-size:19px;font-weight:700">Grown-ups only. What is ${a} × ${b}?</label><input id="pgin" inputmode="numeric" autocomplete="off"><button class="btn">Open</button><p class="note" id="gerr" style="margin:0"></p></form>`;return}
+  const cooked=Object.entries(R).map(([id,r])=>`<li class="mrow"><span>${r.name}</span><b>${S.done[id]||0}×</b></li>`).join("");
+  const best=Object.entries(GAMES).map(([id,g])=>`<li class="mrow"><span>${g.name}</span><b>${S.best[id]!=null?S.best[id]+"/"+g.n:"not played"}</b></li>`).join("");
+  panel.innerHTML=`<h2>Parent corner</h2><div class="grid2">
+  <div class="box"><h3>Progress</h3><ul class="clean"><li class="mrow"><span>Stars</span><b>${S.stars}</b></li><li class="mrow"><span>Utensils learned</span><b>${S.ut.length} of ${UT.length}</b></li></ul><h3 style="margin-top:10px">Recipes made</h3><ul class="clean">${cooked}</ul></div>
+  <div class="box"><h3>Game best scores</h3><ul class="clean">${best}</ul><h3 style="margin-top:10px">Child's name</h3><input id="pname" maxlength="24" value="${esc(S.name)}" aria-label="Child's name"></div>
+  <div class="box"><h3>Abhay's sass level</h3><div class="seg">${["gentle","cheeky","extra"].map(s=>`<button data-sass="${s}" aria-pressed="${S.sass===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join("")}</div>
+   <p class="note">Gentle also turns off his "is anyone there?" chatter.</p><h3>Brain</h3><p class="note" style="margin:0">${brain?"Live replies from Claude, with built-in safety rules. Safety words (knife, stove, hurt, sad) always get a fixed grown-up reply.":"Offline mode: Abhay uses his built-in lines. Add ANTHROPIC_API_KEY in Vercel settings for live replies."}</p></div>
+  <div class="box" style="grid-column:1/-1"><h3>Abhay's voice</h3>
+   <p class="note" style="margin:0">${tts?"ElevenLabs voice is on. Abhay keeps listening while he talks, so the child can interrupt anytime.":"ElevenLabs isn't set up yet, so Abhay is using this device's voice. Add ELEVENLABS_API_KEY and VOICE_ABHAY in Vercel settings."}</p>
+   <div class="seg" style="margin-top:8px"><button data-act="vtest">Test voice</button></div>
+   <h3 style="margin-top:10px">Filmy hero style</h3><div class="seg"><button data-hero="1" aria-pressed="${S.hero}">On</button><button data-hero="0" aria-pressed="${!S.hero}">Off</button></div>
+   <p class="note" style="margin:4px 0 0">Bollywood-hero swagger and slower, dramatic delivery, as his own original character.</p></div>
+  <div class="box"><h3>Expressions preview</h3><div class="seg">${MOODS.map(m=>`<button data-mood="${m}">${m}</button>`).join("")}</div></div>
+  </div>
+  <div class="box" style="margin-top:12px"><h3>Safety promises</h3><p class="note" style="margin:0">Every recipe is no-flame. Sharp knives, hard fruit, lemons and anything hot are marked as grown-up helper steps. Abhay never tells a child to use a knife, stove, plug or appliance alone. Progress is saved on this device only.</p>
+  <div class="row"><button class="btn ghost" data-act="reset" id="resetBtn">Reset progress</button><button class="btn" data-act="lock">Done, lock it</button></div></div>`;
+}
+function go(s,quiet){
+  clearTimer();screen=s;setNav();panel.classList.toggle("board",s==="home");if(s==="crew"&&!S.met){S.met=true;save()}
+  ({home,recipes,games,parent,crew}[s]||home)();panel.scrollTop=0;
+  if(quiet)return;
+  if(s==="recipes")say(pick("cook").t,"celebrating");
+  else if(s==="games")say(pick("game").t,"celebrating");
+  else if(s==="parent"&&!unlocked)say("Grown-up zone. I'll be over here, pretending not to listen.","sarcastic");
+  else if(s==="crew")say("Meet my crew. Lovely people. I'm still the star, obviously.","sarcastic");
+  else if(s==="home")say(`Back to base. What now, ${S.name||"chef"}?`,"idle");
+}
+function confetti(){const c=["#e8432f","#f6b72d","#1f9e74","#2f6fd6","#fff"];for(let i=0;i<46;i++){const p=document.createElement("i");p.className="conf";p.style.left=rnd(100)+"vw";p.style.background=c[i%5];p.style.animationDelay=(Math.random()*.6)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),3200)}}
+
+/* ---------- events ---------- */
+const CHIPS=["I'm hungry","Tell me a joke","I don't like vegetables","I made a mistake","What are you doing?","Let's play a game","Who are you?"];
+$("#chips").innerHTML=CHIPS.map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;lastAct=Date.now();idleN=0;
+  const d=t.dataset;
+  if(d.go){go(d.go);return}
+  if(d.chip){hear(d.chip);return}
+  if(d.crew){tapCrew(d.crew);return}
+  if(d.tip){poke("dadi","act");crewSay("dadi",$("#tipTxt").textContent);return}
+  if(d.r||d.g)panel.classList.remove("board");
+  if(d.r){cur={r:d.r,i:0};screen="cook";setNav();need(d.r);say(`${R[d.r].name}! Excellent choice. First, let's check we have everything.`,"celebrating");return}
+  if(d.g){screen="game";setNav();startGame(d.g);return}
+  if(d.opt!=null){answer(+d.opt);return}
+  if(d.sass){S.sass=d.sass;save();parent();return}
+  if(d.vmode){S.vmode=d.vmode;save();stopVoice();if(live&&rec&&S.vmode==="studio")Promise.resolve(rec.stop()).catch(()=>{});parent();return}
+  if(d.cv){S.cvoice=d.cv==="default"?"":d.cv;save();parent();return}
+  if(d.hero){S.hero=d.hero==="1";save();parent();return}
+  if(d.mood){stopVoice();mood(d.mood,3000);if(d.mood==="talking"){talk(true);setTimeout(()=>talk(false),2500)}return}
+  switch(d.act){
+    case"chat":if(rec&&!live){listenStart()}else $("#msg").focus();say("Go on then. Say something. I'm all ears. Well, two ears.","listening");break;
+    case"begin":cookView();sayStep();break;
+    case"next":clearTimer();if(cur.i>=R[cur.r].steps.length-1){finishRecipe();break}cur.i++;cookView();sayStep(pick("praise").t);break;
+    case"prev":clearTimer();cur.i=Math.max(0,cur.i-1);cookView();sayStep();break;
+    case"again":sayStep();break;
+    case"timer":{const st=R[cur.r].steps[cur.i];let left=st.timer;t.disabled=true;clearTimer();
+      tmr=setInterval(()=>{left--;const el=$("#tleft"),ring=$("#ring");if(!el){clearTimer();return}el.textContent=Math.max(0,left);ring.style.setProperty("--p",(st.timer-left)/st.timer*100);
+        if(left<=0){clearTimer();const r=pick("timer");say(r.t,r.m)}},1000);
+      say("Go! I'm counting. Out loud in my head.","listening");break}
+    case"gnext":gnext();break;
+    case"vtest":say(S.hero?"Arre dost... the snacks called. They said only one chef can save them. Obviously, it's me.":"Hi! This is how I sound. Smooth, handsome, and slightly too confident.","sarcastic");break;
+    case"lock":unlocked=false;go("home");break;
+    case"reset":if(t.dataset.sure){S={...S,stars:0,done:{},best:{},ut:[]};save();parent()}else{t.dataset.sure="1";t.textContent="Tap again to reset"}break;
+  }
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();lastAct=Date.now();
+  if(e.target.id==="chat"){const v=$("#msg").value;$("#msg").value="";hear(v)}
+  if(e.target.id==="gate"){if(+$("#pgin").value===pg){unlocked=true;stopVoice();mood("idle");parent()}else $("#gerr").textContent="Not quite. Ask a grown-up to help."}
+  if(e.target.id==="startForm"){const n=$("#nameIn").value.trim().slice(0,24);if(n){S.name=n;save()}const ci=$("#codeIn");if(ci&&ci.value.trim()){CODE=ci.value.trim();try{localStorage.setItem("abhay-code",CODE)}catch(e){}}$("#start").remove();convo=true;listenStart();if(screen==="home")home();lastAct=Date.now();wave();
+    say(`Hey ${S.name||"chef"}! I'm Abhay, the greatest chef in this tablet. Okay, the only chef in this tablet. Want to cook a snack or play a game?`,"celebrating")}
+});
+document.addEventListener("change",e=>{if(e.target.id==="pname"){S.name=e.target.value.trim().slice(0,24);save()}if(e.target.id==="vsel"){S.vname=e.target.value;save()}});
+$("#msg").addEventListener("focus",()=>{if(!speaking)mood("listening")});
+$("#msg").addEventListener("blur",()=>{if(ab.dataset.mood==="listening"&&!speaking)mood("idle")});
+const vb=$("#voiceBtn");
+const setVoice=()=>{vb.textContent=S.voice?"Voice on":"Voice off";vb.setAttribute("aria-pressed",String(S.voice))};
+vb.addEventListener("click",()=>{S.voice=!S.voice;save();setVoice();if(!S.voice)stopVoice()});
+setVoice();
+
+/* hands-free listening */
+let heard="",live=false,starting=false,convo=false,sendT=null,rec=null,lastAuto=0;
+const ear=$("#ear");
+function setEar(s){ear.dataset.s=s;try{const tb=$("#talkBtn");tb.hidden=s==="off";tb.classList.toggle("live",s==="on");$("#talkLbl").textContent=s==="on"?"Listening…":"Talk"}catch(e){}try{$("#dialog").classList.toggle("yourturn",s==="tap"&&S.vmode==="studio"&&!$("#start"))}catch(e){}ear.textContent={on:"Listening… just talk",talk:S.vmode==="studio"?"Abhay's talking. Tap to interrupt":"Abhay's talking. Interrupt anytime",tap:S.vmode==="studio"?"Your turn! Tap anywhere and talk":"Tap anywhere to talk",wait:"Getting the mic ready…",off:"Voice chat isn't available here. Type instead"}[s]}
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9\s']/g," ").replace(/\s+/g," ").trim();
+function isEcho(t){
+  if(!(speaking||Date.now()-spokeAt<2500))return false;
+  const ref=new Set(norm(echoRef).split(" ")),w=norm(t).split(" ").filter(Boolean);
+  if(!w.length)return true;
+  return w.filter(x=>ref.has(x)).length/w.length>=.6;
+}
+function flush(){clearTimeout(sendT);sendT=null;const v=heard.trim();heard="";$("#msg").value="";if(!v||(screen==="parent"&&unlocked)||$("#start"))return;
+  if(S.vmode==="studio"&&live&&rec){micStop=Promise.resolve(rec.stop()).catch(()=>{}).finally(()=>{micStop=null;live=false})}
+  hear(v)}
+function onWords(text,final){
+  text=String(text||"").trim();if(!text||isEcho(text))return;
+  lastAct=Date.now();idleN=0;
+  if((speaking||aiCtl)&&(final||norm(text).split(" ").length>=2))stopVoice();
+  if(!speaking)mood("listening");
+  if(final)heard=(heard+" "+text).trim();
+  $("#msg").value=final?heard:(heard+" "+text).trim();
+  clearTimeout(sendT);sendT=setTimeout(flush,final?650:1500);
+}
+function onRecState({state,reason}){
+  live=state==="listening";starting=false;
+  if(live){setEar(speaking?"talk":"on");return}
+  if(heard)flush();
+  if(reason==="not_granted"){rec=null;setEar("off");return}
+  if(reason==="viewer_stopped"){convo=false;setEar("tap");return}
+  setEar(rec?"tap":"off");
+  if(S.vmode==="handsfree"&&convo&&!document.hidden&&Date.now()-lastAuto>4000){lastAuto=Date.now();setTimeout(()=>listenStart(),350)}
+}
+function bindRec(r){r.onPartial(({text})=>onWords(text,false));r.onFinal(({text})=>onWords(text,true));r.onState(onRecState)}
+function listenStart(){
+  if(!rec||live||starting)return;starting=true;convo=true;if(!speaking)setEar("wait");
+  setTimeout(()=>{if(starting&&!live){starting=false;setEar(rec?"tap":"off")}},6000);
+  let p;try{p=rec.start()}catch(e){p=Promise.reject(e)}
+  Promise.resolve(p).catch(err=>{starting=false;live=false;if(err&&err.code==="not_granted"){rec=null;setEar("off")}else setEar("tap")});
+}
+function webRec(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let r=null,P=()=>{},F=()=>{},St=()=>{};
+  return{onPartial:f=>{P=f},onFinal:f=>{F=f},onState:f=>{St=f},
+    start(){return new Promise((res,rej)=>{try{r=new SR();r.lang="en-IN";r.continuous=true;r.interimResults=true;
+      r.onstart=()=>{St({state:"listening"});res()};
+      r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];(x.isFinal?F:P)({text:x[0].transcript})}};
+      r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){St({state:"idle",reason:"not_granted"});rej({code:"not_granted"})}};
+      r.onend=()=>St({state:"idle",reason:"ended"});r.start()}catch(e){rej({code:"failed"})}})},
+    stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()}};
+}
+rec=webRec();if(rec)bindRec(rec);setEar(rec?"tap":"off");
+document.addEventListener("pointerdown",e=>{if(!rec||live||starting||$("#start")||screen==="parent")return;if(e.target.closest("button,input,select,a"))return;if(speaking)stopVoice();listenStart()},true);
+$("#talkBtn").addEventListener("click",()=>{if(!rec)return;if(live){Promise.resolve(rec.stop()).catch(()=>{});return}if(speaking)stopVoice();listenStart()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&live){try{rec.stop()}catch(e){}}});
+
+/* idle chatter */
+setInterval(()=>{
+  if(speaking||aiCtl||heard||(live&&S.vmode==="studio")||screen==="parent"||S.sass==="gentle"||$("#start"))return;
+  if(Date.now()-lastAct>(live?28000:40000)&&idleN<3){idleN++;lastAct=Date.now();const r=pick("idle");say(r.t,r.m)}
+},5000);
+
+/* capabilities (light up when available) */
+/* ---------- hosted mode: Claude + ElevenLabs through this site's own server ---------- */
+let CODE="";try{CODE=localStorage.getItem("abhay-code")||""}catch(e){}
+const ELV=(()=>{
+  let q=[],cur=null;
+  const mk=l=>{const p=new URLSearchParams({t:l.text,v:l.voice||"abhay",s:String(l.rate||1)});if(CODE)p.set("k",CODE);const a=new Audio("/api/tts?"+p);a.preload="auto";return a};
+  const fail=()=>{$("#brain").textContent="Voice error: check ElevenLabs key and voice ID"};
+  function next(){if(cur||!q.length)return;const it=q.shift();cur=it;
+    const done=()=>{if(cur===it)cur=null;it.res();next()};
+    it.a.onended=done;it.a.onerror=()=>{fail();done()};
+    it.a.play().catch(err=>{if(err&&err.name==="NotAllowedError")setEar("tap");done()})}
+  return{
+    add(lines){const ps=lines.map(l=>new Promise((res,rej)=>q.push({a:mk(l),res,rej})));next();return Promise.all(ps)},
+    speak(text,o={}){this.stop();return this.add([{text,...o}])},
+    stop(){for(const it of q){try{it.a.src=""}catch(e){}it.rej({code:"stopped"})}q=[];if(cur){const c=cur;cur=null;try{c.a.pause();c.a.src=""}catch(e){}c.rej({code:"stopped"})}},
+    onState(){}
+  };
+})();
+async function hostedBrain(prompt,opts={}){
+  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","x-abhay-code":CODE},body:JSON.stringify({prompt}),signal:opts.signal});
+  if(r.status===401){$("#brain").textContent="Wrong access code";throw{code:"bad_code"}}
+  if(!r.ok||!r.body)throw{code:"failed"};
+  const rd=r.body.getReader(),dec=new TextDecoder();let text="";
+  for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});opts.onText&&opts.onText({text})}
+  return{text};
+}
+let CFG={needCode:false,chat:false,tts:false};
+fetch("/api/config").then(r=>r.json()).then(c=>{CFG=c;
+  if(c.tts)tts=ELV;if(c.chat)brain=hostedBrain;setBrain();
+  if(c.needCode&&!CODE){const w=$("#codeWrap");if(w)w.hidden=false}
+}).catch(()=>{setBrain()});
+
+if(S.name)$("#nameIn").value=S.name;
+save();home();setNav();
+}
+</script>
+</body>
+</html>
