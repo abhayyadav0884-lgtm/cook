@@ -1,5 +1,32 @@
-// Abhay's brain: forwards the prompt to Claude and streams the reply back as plain text.
+// Abhay's brain: sends the prompt to Claude (with web search) and streams the reply back as plain text.
 import { allowed } from "./_shared.js";
+
+const WEB_SEARCH = {
+  type: "web_search_20250305",
+  name: "web_search",
+  max_uses: 2,
+  user_location: { type: "approximate", country: "IN", timezone: "Asia/Kolkata" },
+};
+
+function callClaude(prompt, withSearch, signal) {
+  const body = {
+    model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
+    max_tokens: 300,
+    stream: true,
+    messages: [{ role: "user", content: prompt }],
+  };
+  if (withSearch) body.tools = [WEB_SEARCH];
+  return fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "x-api-key": process.env.ANTHROPIC_API_KEY,
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
 
 export async function POST(request) {
   if (!allowed(request.headers.get("x-abhay-code") || "")) return new Response("Wrong access code", { status: 401 });
@@ -10,27 +37,16 @@ export async function POST(request) {
   const prompt = body.prompt;
   if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 14000) return new Response("Bad request", { status: 400 });
 
-  const upstream = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
-      max_tokens: 220,
-      stream: true,
-      messages: [{ role: "user", content: prompt }],
-    }),
-    signal: request.signal,
-  });
+  // Web search is on unless WEB_SEARCH=off. If the account can't use it, fall back to a plain reply.
+  const wantSearch = (process.env.WEB_SEARCH || "on") !== "off";
+  let upstream = await callClaude(prompt, wantSearch, request.signal);
+  if (wantSearch && upstream.status === 400) upstream = await callClaude(prompt, false, request.signal);
   if (!upstream.ok || !upstream.body) {
     const detail = await upstream.text().catch(() => "");
     return new Response("Claude API error: " + detail.slice(0, 300), { status: 502 });
   }
 
-  // Turn Anthropic's server-sent events into a plain stream of text.
+  // Turn Anthropic's server-sent events into a plain stream of the spoken text only.
   const enc = new TextEncoder(), dec = new TextDecoder();
   const stream = new ReadableStream({
     async start(controller) {
