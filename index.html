@@ -742,11 +742,13 @@ function context(){
 const HERO=`Filmy hero mode is ON: deliver lines with Bollywood-hero swagger, as an original character: confident, slow-burn dramatic pauses written as "...", punchy filmy one-liners you invent yourself, the odd "dost" or "boss", heroic entrances for snacks. Never copy any real actor's famous dialogues, catchphrases or mannerisms, and never claim to be or sound like a real actor.`;
 let aiCtl=null;
 function abortAI(){if(aiCtl){try{aiCtl.abort()}catch(e){}aiCtl=null}}
-async function aiTalk(msg){
+const LANG_RULE=()=>({en:"Language: always reply in simple English (an occasional Hindi word is fine).",hi:"Language: always reply in simple, natural Hindi written in Devanagari script, using common English words where Indian kids would."}[S.lang]||"Language: reply in the language the child used. If they speak Hindi or Hinglish, reply in natural Hindi written in Devanagari script, mixing in simple English words the way Indian kids talk. If they speak English, reply in English.");
+const AUDIO_RULE="The child's message is in the attached audio clip. It may be Hindi, English or a mix, and it may be noisy. First write one line: HEARD: followed by what the child said, in Roman letters. Then, on a new line, the reply. If there is no clear speech, write HEARD: (nothing) and reply with one short friendly line asking them to say it again.";
+async function aiTalk(msg,audio){
   stopVoice();const ctl=new AbortController();aiCtl=ctl;const my=speakId;
   const hx=hist.slice(-10).map(x=>(x.w==="kid"?"Child: ":"Abhay: ")+x.t).join("\n");
-  const prompt=`${PERSONA}${S.hero?"\n"+HERO:""}\nSass level: ${S.sass} (gentle = softer teasing, cheeky = normal, extra = maximum drama, still kind).\nChild's name: ${S.name||"unknown"}.\nOn screen now: ${context()}.\n\nConversation so far, oldest first:\n${hx}\n\nThe child just said (heard through a microphone, so small mistakes are possible): "${msg}"\n\nReply format: one mood word from [idle, laughing, sarcastic, surprised, thinking, confused, celebrating, facepalm], then the | character, then exactly what Abhay says out loud. If the child clearly wants to start cooking or playing right now, end with #recipes or #games. Nothing else.\nExample: facepalm|Ketchup on your mango? Arre yaar, my moustache just fainted. What else is on your list of food crimes?`;
-  let filler=null,m="thinking",body="",sent=0,gotMood=false,done=false,wake=null,started=false,goTo=null;
+  const prompt=`${PERSONA}${S.hero?"\n"+HERO:""}\nSass level: ${S.sass} (gentle = softer teasing, cheeky = normal, extra = maximum drama, still kind).\nChild's name: ${S.name||"unknown"}.\nOn screen now: ${context()}.\n\nConversation so far, oldest first:\n${hx}\n${LANG_RULE()}\n\n${audio?AUDIO_RULE:`The child just said (heard through a microphone, so small mistakes are possible): "${msg}"`}\n\nReply format: one mood word from [idle, laughing, sarcastic, surprised, thinking, confused, celebrating, facepalm], then the | character, then exactly what Abhay says out loud. If the child clearly wants to start cooking or playing right now, end with #recipes or #games. Nothing else.\nExample: facepalm|Ketchup on your mango? Arre yaar, my moustache just fainted. What else is on your list of food crimes?`;
+  let heard="",filler=null,m="thinking",body="",sent=0,gotMood=false,done=false,wake=null,started=false,goTo=null;
   const queue=[],nudge=()=>{if(wake){const w=wake;wake=null;w()}};
   bubble.textContent="Hmm…";mood("thinking");
   if(S.voice&&Math.random()<.75){talk(true);const F=S.hero?["Arre dost…","Hmm, boss…","Wait wait…","Ooh…"]:["Hmm…","Arre!","Ooh…","Okay okay…","Wait…"];const f=F[rnd(F.length)];echoRef+=" "+f;filler=speakLine(f)}
@@ -761,6 +763,9 @@ async function aiTalk(msg){
   })();
   const parse=(t,final)=>{
     if(my!==speakId)return;
+    if(audio){const hm=t.match(/^\s*HEARD:\s*([^\n]*)\n/i);
+      if(hm){if(!heard){heard=hm[1].trim()||"(nothing)";onHeard(heard)}if(my!==speakId)return;t=t.slice(hm[0].length)}
+      else if(/^\s*H/i.test(t)&&!t.includes("|")&&!final&&t.length<300)return;}
     const bar=t.indexOf("|"),hasBar=bar>=0&&bar<16;
     if(!gotMood){if(hasBar){const w=t.slice(0,bar).trim().toLowerCase();if(MOODS.includes(w))m=w;gotMood=true}else if(t.length>16||final)gotMood=true;else return}
     let b=hasBar?t.slice(bar+1):t;
@@ -776,7 +781,7 @@ async function aiTalk(msg){
   };
   const timer=setTimeout(()=>{if(!body)try{ctl.abort()}catch(e){}},10000);
   try{
-    const r=await brain(prompt,{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>parse(text||"",false)});
+    const r=await brain(prompt,{modelTier:"quick",cache:false,signal:ctl.signal,audio,onText:({text})=>parse(text||"",false)});
     clearTimeout(timer);if(aiCtl===ctl)aiCtl=null;
     if(my!==speakId)return true;
     parse((r&&r.text)||"",true);
@@ -791,6 +796,19 @@ async function aiTalk(msg){
     if(body){parse(body,true);return true}
     done=true;nudge();return false;
   }
+}
+function onHeard(t){
+  if(!t||/^\(?nothing\)?$/i.test(t))return;
+  hist.push({w:"kid",t});if(hist.length>24)hist.shift();
+  $("#msg").placeholder="You said: "+t.slice(0,80);
+  const k=intentOf(t);if(SERIOUS[k]){stopVoice();say(fill(SERIOUS[k]),k==="sad"?"idle":"surprised")}
+}
+const blobB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]||"");fr.readAsDataURL(b)});
+async function hearAudio(wav){
+  if((screen==="parent"&&unlocked)||$("#start")||!brain)return;
+  lastAct=Date.now();idleN=0;
+  const data=await blobB64(wav);
+  if(!await aiTalk("",{data,mime:"audio/wav"}))say("Arre, my ears glitched for a second. Say that again?","confused");
 }
 let busy=false;
 async function hear(raw){
@@ -961,6 +979,7 @@ function parent(){
    ${tts?"":`<label class="note" for="vsel" style="display:block;margin-top:8px">Device voice (best: Microsoft Edge, "Prabhat" or "Madhur" Natural)</label><select id="vsel" style="min-height:44px;border-radius:12px;border:2px solid var(--line);padding:2px 10px;background:var(--panel);max-width:100%;margin-top:4px"><option value="">Auto (best available${synthVoice?": "+esc(synthVoice.name):""})</option>${allVoices().filter(v=>/^(en|hi)/i.test(v.lang)).sort((a,b)=>(/natural/i.test(b.name)-/natural/i.test(a.name))||(/IN/i.test(b.lang)-/IN/i.test(a.lang))).map(v=>`<option value="${esc(v.name)}" ${v.name===S.vname?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>`}
    <div class="seg" style="margin-top:8px"><button data-act="vtest">Test voice</button></div>
    <h3 style="margin-top:10px">Filmy hero style</h3><div class="seg"><button data-hero="1" aria-pressed="${S.hero}">On</button><button data-hero="0" aria-pressed="${!S.hero}">Off</button></div>
+   <h3 style="margin-top:10px">Language</h3><div class="seg">${[["auto","Auto (Hindi or English)"],["en","English"],["hi","Hindi"]].map(([k,l])=>`<button data-lang="${k}" aria-pressed="${(S.lang||"auto")===k}">${l}</button>`).join("")}</div>
    <p class="note" style="margin:4px 0 0">Bollywood-hero swagger and slower, dramatic delivery, as his own original character.</p></div>
   <div class="box"><h3>Expressions preview</h3><div class="seg">${MOODS.map(m=>`<button data-mood="${m}">${m}</button>`).join("")}</div></div>
   </div>
@@ -997,6 +1016,7 @@ document.addEventListener("click",e=>{
   if(d.vmode){S.vmode=d.vmode;save();stopVoice();if(live&&rec&&S.vmode==="studio")Promise.resolve(rec.stop()).catch(()=>{});parent();return}
   if(d.cv){S.cvoice=d.cv==="default"?"":d.cv;save();parent();return}
   if(d.hero){S.hero=d.hero==="1";save();parent();return}
+  if(d.lang){S.lang=d.lang;save();parent();return}
   if(d.mood){stopVoice();mood(d.mood,3000);if(d.mood==="talking"){talk(true);setTimeout(()=>talk(false),2500)}return}
   switch(d.act){
     case"chat":if(rec&&!live){listenStart()}else $("#msg").focus();say("Go on then. Say something. I'm all ears. Well, two ears.","listening");break;
@@ -1032,7 +1052,7 @@ setVoice();
 /* hands-free listening */
 let heard="",live=false,starting=false,convo=false,sendT=null,rec=null,lastAuto=0;
 const ear=$("#ear");
-function setEar(s){ear.dataset.s=s;try{const tb=$("#talkBtn");tb.hidden=s==="off";tb.classList.toggle("live",s==="on");$("#talkLbl").textContent=s==="on"?"Listening…":"Talk"}catch(e){}try{$("#dialog").classList.toggle("yourturn",s==="tap"&&S.vmode==="studio"&&!$("#start"))}catch(e){}ear.textContent={on:"Listening… just talk",talk:S.vmode==="studio"?"Abhay's talking. Tap to interrupt":"Abhay's talking. Interrupt anytime",tap:S.vmode==="studio"?"Your turn! Tap anywhere and talk":"Tap anywhere to talk",wait:"Getting the mic ready…",off:"Voice chat isn't available here. Type instead"}[s]}
+function setEar(s){ear.dataset.s=s;try{const tb=$("#talkBtn");tb.hidden=s==="off";tb.classList.toggle("live",s==="on");$("#talkLbl").textContent=s==="on"?"Listening…":"Talk"}catch(e){}try{$("#dialog").classList.toggle("yourturn",s==="tap"&&S.vmode==="studio"&&!$("#start"))}catch(e){}ear.textContent={on:"Listening… just talk",talk:S.vmode==="studio"?"Abhay's talking. Tap to interrupt":"Abhay's talking. Interrupt anytime",tap:S.vmode==="studio"?"Your turn! Tap anywhere and talk":"Tap anywhere to talk",wait:"Getting the mic ready…",hear:"Hearing you…",off:"Voice chat isn't available here. Type instead"}[s]}
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9\s']/g," ").replace(/\s+/g," ").trim();
 function isEcho(t){
   if(!(speaking||Date.now()-spokeAt<2500))return false;
@@ -1079,6 +1099,50 @@ function webRec(){
       r.onend=()=>St({state:"idle",reason:"ended"});r.start()}catch(e){rej({code:"failed"})}})},
     stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()}};
 }
+function vadRec(){
+  let stream=null,ctx=null,node=null,src=null,on=false,St=()=>{},A=()=>{},Pt=()=>{};
+  let floor=.01,talking=false,quietMs=0,loudMs=0,buf=[],pre=[],preLen=0,sr=48000;
+  function wav(chunks,rate){
+    const total=chunks.reduce((a,c)=>a+c.length,0),data=new Float32Array(total);let o=0;for(const c of chunks){data.set(c,o);o+=c.length}
+    const ratio=rate/16000,n=Math.floor(total/ratio),pcm=new Int16Array(n);
+    for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,data[Math.floor(i*ratio)]));pcm[i]=s<0?s*32768:s*32767}
+    const bytes=new ArrayBuffer(44+pcm.length*2),v=new DataView(bytes),w=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))};
+    w(0,"RIFF");v.setUint32(4,36+pcm.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,pcm.length*2,true);
+    new Int16Array(bytes,44).set(pcm);return new Blob([bytes],{type:"audio/wav"});
+  }
+  function frame(x){
+    const ms=x.length/sr*1000;let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];const rms=Math.sqrt(s/x.length);
+    const thr=Math.max(.012,floor*3)*(speaking?2.6:1);
+    if(!talking){
+      floor=floor*.97+Math.min(rms,.05)*.03;
+      pre.push(x);preLen+=x.length;while(preLen>sr*.35)preLen-=pre.shift().length;
+      if(rms>thr){loudMs+=ms;if(loudMs>=120){talking=true;buf=pre.slice();pre=[];preLen=0;quietMs=0;Pt({text:"…"});if(speaking||aiCtl)stopVoice()}}else loudMs=0;
+    }else{
+      buf.push(x);
+      if(rms>thr*.7)quietMs=0;else quietMs+=ms;
+      const dur=buf.reduce((a,c)=>a+c.length,0)/sr;
+      if(quietMs>=800||dur>=15){talking=false;loudMs=0;const b=buf;buf=[];Pt({text:""});if(dur>.6)A(wav(b,sr))}
+    }
+  }
+  return{onPartial:f=>{Pt=f},onFinal:()=>{},onAudio:f=>{A=f},onState:f=>{St=f},
+    start(){if(on)return Promise.resolve();
+      return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(s=>{
+        stream=s;ctx=new(window.AudioContext||window.webkitAudioContext)();sr=ctx.sampleRate;src=ctx.createMediaStreamSource(s);
+        node=ctx.createScriptProcessor(2048,1,1);node.onaudioprocess=e=>{if(on)frame(new Float32Array(e.inputBuffer.getChannelData(0)))};
+        const mute=ctx.createGain();mute.gain.value=0;src.connect(node);node.connect(mute);mute.connect(ctx.destination);
+        on=true;St({state:"listening"});
+      }).catch(()=>{St({state:"idle",reason:"not_granted"});throw{code:"not_granted"}})},
+    stop(){const was=on;on=false;talking=false;buf=[];try{node&&node.disconnect();src&&src.disconnect();stream&&stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close()}catch(e){}
+      if(was)St({state:"idle",reason:"stopped"});return Promise.resolve()}};
+}
+function useVoiceAI(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext)))return;
+  const v=vadRec();v.onAudio(hearAudio);v.onState(onRecState);
+  v.onPartial(({text})=>{if(text)setEar("hear");else if(live)setEar(speaking?"talk":"on")});
+  if(live&&rec){try{rec.stop()}catch(e){}}
+  rec=v;setEar("tap");
+}
 rec=webRec();if(rec)bindRec(rec);setEar(rec?"tap":"off");
 document.addEventListener("pointerdown",e=>{if(!rec||live||starting||$("#start")||screen==="parent")return;if(e.target.closest("button,input,select,a"))return;if(speaking)stopVoice();listenStart()},true);
 $("#talkBtn").addEventListener("click",()=>{if(!rec)return;if(live){Promise.resolve(rec.stop()).catch(()=>{});return}if(speaking)stopVoice();listenStart()});
@@ -1109,7 +1173,7 @@ const ELV=(()=>{
   };
 })();
 async function hostedBrain(prompt,opts={}){
-  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","x-abhay-code":CODE},body:JSON.stringify({prompt}),signal:opts.signal});
+  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","x-abhay-code":CODE},body:JSON.stringify(opts.audio?{prompt,audio:opts.audio}:{prompt}),signal:opts.signal});
   if(r.status===401){$("#brain").textContent="Wrong access code";throw{code:"bad_code"}}
   if(!r.ok||!r.body)throw{code:"failed"};
   const rd=r.body.getReader(),dec=new TextDecoder();let text="";
@@ -1119,6 +1183,7 @@ async function hostedBrain(prompt,opts={}){
 let CFG={needCode:false,chat:false,tts:false};
 fetch("/api/config").then(r=>r.json()).then(c=>{CFG=c;
   if(c.tts)tts=ELV;if(c.chat)brain=hostedBrain;setBrain();
+  if(c.chat&&c.brain==="Gemini")useVoiceAI();
   if(c.needCode&&!CODE){const w=$("#codeWrap");if(w)w.hidden=false}
 }).catch(()=>{setBrain()});
 
