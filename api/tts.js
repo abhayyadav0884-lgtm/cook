@@ -1,5 +1,5 @@
 // Abhay's voice: turns one sentence into speech with ElevenLabs and streams the MP3 back.
-import { allowed, VOICES } from "./_shared.js";
+import { allowed, VOICES, cleanKey } from "./_shared.js";
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -10,7 +10,7 @@ export async function GET(request) {
   if (!text) return new Response("No text", { status: 400 });
   const voices = VOICES();
   const who = url.searchParams.get("v") || "abhay";
-  const voiceId = voices[who] || voices.abhay;
+  const voiceId = cleanKey(voices[who] || voices.abhay);
   if (!voiceId) return new Response("VOICE_ABHAY is not set", { status: 500 });
   const speed = Math.min(1.2, Math.max(0.7, parseFloat(url.searchParams.get("s")) || 1));
 
@@ -18,7 +18,7 @@ export async function GET(request) {
     `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/stream?output_format=mp3_44100_64`,
     {
       method: "POST",
-      headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY, "content-type": "application/json", accept: "audio/mpeg" },
+      headers: { "xi-api-key": cleanKey(process.env.ELEVENLABS_API_KEY), "content-type": "application/json", accept: "audio/mpeg" },
       body: JSON.stringify({
         text,
         model_id: process.env.ELEVENLABS_MODEL || "eleven_flash_v2_5",

@@ -11,3 +11,8 @@ export const VOICES = () => ({
   laddoo: process.env.VOICE_LADDOO,
   didi: process.env.VOICE_DIDI,
 });
+
+// Clean a pasted key: drop spaces, line breaks and surrounding quotes.
+export function cleanKey(v) {
+  return String(v || "").replace(/\s+/g, "").replace(/^["']+|["']+$/g, "");
+}
