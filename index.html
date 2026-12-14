@@ -440,6 +440,9 @@ pomegranate:'<circle cx="32" cy="36" r="20" fill="#c62845"/><path d="M25 18l3 6h
 lemon:'<ellipse cx="32" cy="34" rx="22" ry="16" fill="#ffe14d"/><path d="M10 34H5M54 34h5"/><ellipse cx="26" cy="29" rx="6" ry="3" fill="#fff6b0" stroke="none"/>',
 masala:'<rect x="19" y="22" width="26" height="32" rx="6" fill="#f08a24"/><rect x="17" y="12" width="30" height="11" rx="4" fill="#d7dde4"/><g fill="#2a2230" stroke="none"><circle cx="26" cy="17" r="1.6"/><circle cx="32" cy="17" r="1.6"/><circle cx="38" cy="17" r="1.6"/></g><rect x="24" y="32" width="16" height="12" rx="2" fill="#fff6e3"/>',
 bread:'<path d="M12 54V30c-7-3-7-18 7-18h26c14 0 14 15 7 18v24z" fill="#d9954a"/><path d="M17 50V31c-4-2-4-13 5-13h20c9 0 9 11 5 13v19z" fill="#fde7bd" stroke="none"/>',
+egg:'<ellipse cx="32" cy="34" rx="17" ry="21" fill="#fff6e6"/><ellipse cx="26" cy="26" rx="4" ry="6" fill="#fff" stroke="none"/>',
+flour:'<path d="M16 18h32l4 36H12z" fill="#f3e7cf"/><path d="M16 18l4-8h24l4 8" fill="#e3d2b0"/><path d="M22 36h20" stroke="#c79a5b"/><circle cx="32" cy="44" r="3" fill="#c79a5b" stroke="none"/>',
+honey:'<path d="M18 22h28v8c6 4 6 22-2 26H20c-8-4-8-22-2-26z" fill="#ffb52e"/><path d="M16 14h32v8H16z" fill="#b86b2b"/><path d="M24 38c4 3 12 3 16 0" stroke="#fff3c4"/>',
 butter:'<path d="M8 38l10-14h38l-10 14z" fill="#fff2a8"/><path d="M8 38h38v12H8zM46 38l10-14v12L46 50z" fill="#ffe36e"/>',
 cucumber:'<rect x="4" y="24" width="50" height="16" rx="8" fill="#3f9b4f" transform="rotate(-22 30 32)"/><circle cx="48" cy="46" r="11" fill="#c9eab0"/><circle cx="48" cy="46" r="5" fill="#e9f7dc" stroke="none"/>',
 tomato:'<circle cx="32" cy="37" r="20" fill="#e8432f"/><path d="M23 18l9 6 9-6-4 9h-10z" fill="#3f9b4f"/><ellipse cx="24" cy="32" rx="5" ry="3" fill="#ff8f7a" stroke="none"/>',
@@ -658,7 +661,7 @@ const INT=[
 ["love",/love you|like you|best friend|you'?re (cool|awesome|nice|great|funny)/i],
 ["bored",/bored/i],
 ["game",/game|play|quiz/i],
-["cook",/cook|recipe|make something|sandwich|chaat|bhel/i],
+["cook",/cook|recipe|make something|sandwich|chaat|bhel|pancake/i],
 ["hello",/^(hi|hello|hey|namaste|yo|good (morning|evening|afternoon))\b/i],
 ["yes",/^(yes|yeah|yup|ok|okay|sure)\b/i],
 ["no",/^(no|nope|nah)\b/i]
@@ -734,7 +737,7 @@ Comedy style: sarcastic, dramatic, overconfident, mischievous, warm underneath. 
 Listen closely: react to exactly what the child said, reuse their words, and keep the chat flowing. Often end with a short question, a dare or a choice, but not every time. Max 2-3 short sentences, about 35 words. Simple English a 7-year-old understands, with an occasional Hindi word like arre, yaar, beta or bas.
 Teasing rules: tease situations, food, mistakes and yourself. Tease the child only fondly about choices (like wanting ice cream on dal), never about their looks, body, intelligence, family, voice or anything they can't change, and never make them feel bad. If they sound upset or serious, be kind and sincere first.
 Safety: nothing adult, romantic, scary, violent, gross-out, rude or discriminatory; no real celebrities, politicians, brands or movie characters. Never ask for personal details like address, school name, phone or passwords. Never tell the child to use sharp knives, the stove, oven, gas, plugs or appliances alone; those are always grown-up jobs. If they mention getting hurt, feeling sad or scared, or anything unsafe, stop joking and kindly tell them to get a grown-up.
-The app has 3 no-flame recipes (Rainbow Fruit Chaat, Crunchy Veggie Sandwich, Bhel Puri Party), 3 games (Utensil Detective, Fruit or Veggie, Safe or Oops) and your chef crew: Dadi Masala (spice-loving grandma), Chotu Chop (tiny sous-chef with a giant spoon), Professor Pakoda (food-science nerd), Laddoo Bhaiya (jolly sweets champion) and Didi Dosa (safety captain). You tease them lovingly and insist you are the real star.`;
+The app has 4 recipes: 3 no-flame (Rainbow Fruit Chaat, Crunchy Veggie Sandwich, Bhel Puri Party) and Banana Pancakes, where a grown-up does the pan part, 3 games (Utensil Detective, Fruit or Veggie, Safe or Oops) and your chef crew: Dadi Masala (spice-loving grandma), Chotu Chop (tiny sous-chef with a giant spoon), Professor Pakoda (food-science nerd), Laddoo Bhaiya (jolly sweets champion) and Didi Dosa (safety captain). You tease them lovingly and insist you are the real star.`;
 function context(){
   if(screen==="cook"&&cur){const r=R[cur.r];return `Cooking ${r.name}, step ${cur.i+1}: ${r.steps[cur.i].t}`}
   if(screen==="game"&&G)return `Playing ${GAMES[G.id].name}, round ${G.i+1}`;
@@ -854,7 +857,17 @@ bhel:{name:"Bhel Puri Party",time:"15 min",serves:"2",ic:["murmura","sev","lemon
  {t:"Add one spoon of green chutney and squeeze in some lemon.",ic:["chutney","lemon","spoon"],q:"One spoon. That chutney is spicy, and I'm not carrying water for you."},
  {t:"Toss it fast with the spoon for 10 seconds.",ic:["spoon","bowl"],timer:10,q:"Fast! Bhel gets soggy if it waits. It has no patience. Like you."},
  {t:"Sprinkle sev and coriander on top.",ic:["sev","coriander"],q:"Sev on top. Like sprinkles, but for people with taste."},
- {t:"Serve right away while it's crunchy!",ic:["plate"],q:"Crunch time. Literally."}]}
+ {t:"Serve right away while it's crunchy!",ic:["plate"],q:"Crunch time. Literally."}]},
+pancake:{name:"Banana Pancakes",time:"20 min",serves:"2",ic:["banana","egg","honey"],need:["banana","egg","flour","cup","whisk","bowl","spoon","stove","spatula","honey","plate"],needN:["1 ripe banana","1 egg","Half a cup of atta or flour","Measuring cup","Whisk or fork","Big bowl","Spoon","Pan and stove (grown-up only)","Spatula","Honey","Plate"],steps:[
+ WASH,
+ {t:"Peel the banana, put it in the bowl and mash it with a fork until it's gooey.",ic:["banana","bowl"],q:"Mash it like it owes you money. Squish squish. This is your official chef workout."},
+ {t:"Crack the egg into the bowl. Ask a grown-up to help the first time.",ic:["egg","bowl"],g:1,q:"Tap, crack, open. If shell falls in, fish it out. Crunchy pancakes are not a thing."},
+ {t:"Measure half a cup of flour and add it to the bowl.",ic:["flour","cup","bowl"],q:"Half a cup. Level it off. Flour clouds look cool but your mummy will not agree."},
+ {t:"Whisk everything for 20 seconds until it looks like thick batter.",ic:["whisk","bowl"],timer:20,q:"Whisk whisk whisk! Lumpy is okay. Perfect is boring."},
+ {t:"A grown-up heats the pan and pours small spoonfuls of batter. You stand back and watch.",ic:["stove","spoon"],g:1,q:"Hot pan zone. Grown-up only. You are the head supervisor. Point and nod."},
+ {t:"When bubbles pop on top, the grown-up flips them with the spatula.",ic:["spatula","stove"],g:1,q:"Count the bubbles. One, two, flip! Pancake gymnastics."},
+ {t:"Wait until they cool a little, then drizzle honey on top.",ic:["honey","plate"],timer:30,q:"Patience. Hot pancakes bite tongues. Then honey. Not the whole bottle, I can see you."},
+ {t:"Stack them high and enjoy!",ic:["plate"],q:"A pancake tower! Built by you. Designed by you. Tasted by you. I'll just admire it."}]}
 };
 let cur=null,tmr=null;
 
@@ -881,7 +894,7 @@ function home(){
   const nb=!Object.keys(S.done).length,ng=Object.keys(S.best).length<3;
   panel.innerHTML=`<div class="menu"><h2 class="mtitle">MENU</h2>
   <div class="tiles2">
-   <button class="t2 cook" data-go="recipes" style="grid-area:cook;--a:#ffc05c;--b:#ff4d6d">${nb?'<i class="bang">!</i>':""}<small>3 no-flame snacks</small><span class="art">${chefSVG("laddoo")}</span><b>Cook</b></button>
+   <button class="t2 cook" data-go="recipes" style="grid-area:cook;--a:#ffc05c;--b:#ff4d6d">${nb?'<i class="bang">!</i>':""}<small>4 yummy snacks</small><span class="art">${chefSVG("laddoo")}</span><b>Cook</b></button>
    <button class="t2" data-go="games" style="grid-area:games;--a:#7fe0ff;--b:#2f6bff">${ng?'<i class="bang">!</i>':""}<span class="art">${chefSVG("chotu")}</span><b>Games</b></button>
    <button class="t2" data-go="crew" style="grid-area:crew;--a:#ffd36b;--b:#ff7fa8">${S.met?"":'<i class="bang">!</i>'}<span class="art two">${chefSVG("dadi")}${chefSVG("didi")}</span><b>Crew</b></button>
    <button class="t2" data-g="fv" style="grid-area:sci;--a:#c9adff;--b:#5b3fd0"><span class="art">${chefSVG("prof")}</span><b>Food quiz</b></button>
@@ -892,7 +905,7 @@ function home(){
 function recipes(){
   panel.innerHTML=`<h2>Pick a snack to make</h2><div class="list">${Object.entries(R).map(([id,r])=>`
    <button class="rcard" data-r="${id}"><span class="cluster">${r.ic.map(k=>plate(k,40)).join("")}</span><span><b>${r.name}</b><small>${r.time} · serves ${r.serves} · ${r.steps.filter(s=>s.g).length} grown-up steps</small></span>${S.done[id]?`<span class="badge">Made ${S.done[id]}×</span>`:""}</button>`).join("")}</div>
-   <p class="note">No stove, no oven. Steps with a yellow card need a grown-up.</p>`;
+   <p class="note">Steps with a yellow card need a grown-up. Only the pancakes use a stove, and a grown-up does that part.</p>`;
 }
 function need(id){
   const r=R[id];
@@ -986,7 +999,7 @@ function parent(){
    <p class="note" style="margin:4px 0 0">Bollywood-hero swagger and slower, dramatic delivery, as his own original character.</p></div>
   <div class="box"><h3>Expressions preview</h3><div class="seg">${MOODS.map(m=>`<button data-mood="${m}">${m}</button>`).join("")}</div></div>
   </div>
-  <div class="box" style="margin-top:12px"><h3>Safety promises</h3><p class="note" style="margin:0">Every recipe is no-flame. Sharp knives, hard fruit, lemons and anything hot are marked as grown-up helper steps. Abhay never tells a child to use a knife, stove, plug or appliance alone. Progress is saved on this device only.</p>
+  <div class="box" style="margin-top:12px"><h3>Safety promises</h3><p class="note" style="margin:0">Three recipes are no-flame. Banana Pancakes need a pan, and Abhay marks every stove step as grown-up only. Sharp knives, hard fruit, lemons and anything hot are marked as grown-up helper steps. Abhay never tells a child to use a knife, stove, plug or appliance alone. Progress is saved on this device only.</p>
   <div class="row"><button class="btn ghost" data-act="reset" id="resetBtn">Reset progress</button><button class="btn" data-act="lock">Done, lock it</button></div></div>`;
 }
 function go(s,quiet){
