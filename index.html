@@ -134,7 +134,7 @@ button{cursor:pointer}
 <section class="stage" aria-label="Abhay">
   <span class="ear" id="ear" data-s="tap" aria-live="polite">Tap anywhere to talk</span>
   <span class="brain" id="brain">Offline jokes</span>
-  <span class="brain" style="top:74px;font-weight:600;font-size:12px">Voice by ElevenLabs</span>
+  <span class="brain" id="vcredit" style="top:74px;font-weight:600;font-size:12px">Voice by ElevenLabs</span>
   <div class="charbox">
 <style>
 #ab .o{stroke:#2a2230;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
@@ -1255,7 +1255,7 @@ const ELV=(()=>{
   const unlock=()=>{if(unlocked)return;unlocked=true;try{player.src=SILENT;player.play().catch(()=>{})}catch(e){}};
   document.addEventListener("pointerdown",unlock,true);document.addEventListener("keydown",unlock,true);
   const load=l=>{const p=new URLSearchParams({t:l.text,v:l.voice||"abhay",s:String(l.rate||1)});if(CODE)p.set("k",CODE);
-    return fetch("/api/tts?"+p,{cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error(await r.text().catch(()=>String(r.status)));return URL.createObjectURL(await r.blob())})};
+    return fetch("/api/tts?"+p,{cache:"no-store"}).then(async r=>{if(!r.ok)throw new Error(await r.text().catch(()=>String(r.status)));const vv=r.headers.get("x-voice"),vc=document.getElementById("vcredit");if(vc&&vv)vc.textContent=vv==="gemini"?"Voice by Google Gemini":"Voice by ElevenLabs";return URL.createObjectURL(await r.blob())})};
   const showErr=m=>{$("#brain").textContent=/quota|credit|limit/i.test(m)?"ElevenLabs credits used up: device voice":/invalid_api_key|unauthorized|401/i.test(m)?"Voice key problem: device voice":"Voice glitch: device voice"};
   function finish(it){if(cur===it){cur=null;it.res();next()}}
   function fallback(it){if(S.voice&&"speechSynthesis" in window)synthSay(it.text,{}).then(()=>finish(it));else finish(it)}
