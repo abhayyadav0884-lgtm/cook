@@ -50,7 +50,7 @@ async function gemini(text, who, speed) {
   const key = cleanKey(process.env.GEMINI_API_KEY);
   if (!key) return { ok: false, why: "GEMINI_API_KEY not set" };
   const pace = speed > 1.05 ? "quickly and excitedly" : speed < 0.95 ? "slowly and warmly" : "cheerfully";
-  const prompt = `Say ${pace}, like a playful young Indian chef talking to a child, with a warm Indian accent: ${text}`;
+  const prompt = `Say ${pace}: ${text}`;
   const voiceName = process.env.GEMINI_VOICE && who === "abhay" ? process.env.GEMINI_VOICE : GEMINI_VOICES[who] || "Puck";
   const models = goodModel ? [goodModel, ...GEMINI_MODELS().filter((m) => m !== goodModel)] : GEMINI_MODELS();
   let last = "";
